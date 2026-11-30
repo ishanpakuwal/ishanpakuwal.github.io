@@ -37,7 +37,7 @@ Ishan builds and operates production background-execution infrastructure for Dyn
 - Guest lecture, Kennesaw State University (2025): AI-assisted coding and AI for personal productivity
 - Hackathon judge: AI ATL, Hack-Nation's Global AI Hackathon, and Dovetail Vibe Coding Speedrun (2025); Nepalingo (2024)
 - Y Combinator Startup School (2026)
-- Organizer, Incubate Nepal: project-based learning for high school students in Nepal
+- Organizer, Incubate Nepal (2024–2025): project-based learning for high school students in Nepal; mentor for its HamroGPT student project (2023)
 
 ## Optional
 
