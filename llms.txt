@@ -1,0 +1,47 @@
+# Ishan Pakuwal
+
+> Software engineer at Microsoft building distributed background-job infrastructure, and an MIT computer science graduate (B.S. 2022). Research interests: AI safety and alignment, preference learning and RLHF, and the reliability and honesty of LLM agents.
+
+Ishan builds and operates production background-execution infrastructure for Dynamics 365 at Microsoft (queues, retries, idempotency, observability, incident automation). His research spans machine learning for education (ACML 2021 Best Student Paper), surveys of agentic AI, and AI safety research on whether coding agents faithfully disclose security-relevant actions. He is based in Seattle.
+
+## Profile
+
+- [Homepage](https://ishanpakuwal.com/): Bio, news, and links
+- [CV (PDF)](https://ishanpakuwal.com/Ishan_Pakuwal_CV.pdf): Education, publications, research, and experience
+- [Google Scholar](https://scholar.google.com/citations?user=Y4I19AwAAAAJ): Publication list and citations
+- [GitHub](https://github.com/ishanpakuwal): Code and projects
+- [LinkedIn](https://www.linkedin.com/in/ishanpakuwal): Professional history
+- Email: ishanpakuwal@gmail.com
+
+## Research
+
+- [Solving Machine Learning Problems (arXiv:2107.01238)](https://arxiv.org/abs/2107.01238): ACML 2021, Best Student Paper Award. MIT undergraduate research using transformer models (T5) to answer machine learning course questions and generate hints.
+- [Toward Robust Agentic AI (PDF)](https://ishanpakuwal.com/Towards%20Robust%20Agentic%20AI.pdf): Survey (2025) of architectures, evaluation, and safety for LLM agents, covering planning, memory, tool use, oversight, and failure modes such as prompt injection and objective drift.
+- Improving Security-Risk Disclosure of Coding Agents: AI safety research with a team in the Supervised Program for Alignment Research (SPAR), Fall 2026; paper in preparation. Studies whether coding agents disclose security-relevant actions (unauthorized file access, edits, and network connections) in their reports, using a sandboxed harness that logs agent actions independently of what the agent reports.
+
+## Experience
+
+- Microsoft, Software Engineer (2022–present): Distributed background-execution infrastructure, production services, observability, and reliability tooling for Dynamics 365; infrastructure optimizations that reduced compute costs by over 30%; on-call for high-severity incidents.
+- MIT UROP, Undergraduate Researcher (2021): Question answering and automatic hint generation for machine learning problems.
+- IBM, Research Intern (2020): Performance analysis of molecular dynamics simulations with OpenMP and Kokkos/RAJA.
+- Deloitte, Software Engineering Intern (2020, 2021).
+
+## Education
+
+- Massachusetts Institute of Technology: B.S. in Computer Science and Engineering (2022), minors in Statistics and Data Science and in Economics; MIT EECS SuperUROP Scholar.
+- Stanford University: CS329H, Machine Learning from Human Preferences (graduate course).
+
+## Service and talks
+
+- Reviewer, IEEE ICAD 2026 and IECT 2026
+- Guest lecture, Kennesaw State University (2025): AI-assisted coding and AI for personal productivity
+- Hackathon judge: AI ATL, Hack-Nation's Global AI Hackathon, and Dovetail Vibe Coding Speedrun (2025); Nepalingo (2024)
+- Y Combinator Startup School (2026)
+- Organizer, Incubate Nepal: project-based learning for high school students in Nepal
+
+## Optional
+
+- [Writing](https://ishanpakuwal.com/writing.html): Essays on CS, AI, and philosophy ([Million Pearls on Substack](https://millionpearls.substack.com/))
+- [Coursework](https://ishanpakuwal.com/courses.html): MIT and Stanford courses
+- [Books](https://ishanpakuwal.com/books.html): Reading list by year
+- [Art](https://ishanpakuwal.com/art.html): Interactive pieces, including a 3D rose
