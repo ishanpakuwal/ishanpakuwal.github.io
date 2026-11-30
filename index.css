@@ -51,3 +51,8 @@ main img {
   font-weight: 600;
   color: #555;
 }
+
+/* Small utility footer (llms.txt, last updated) */
+.site-footer {
+  border-top: 1px solid #eee;
+}
