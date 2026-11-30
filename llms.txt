@@ -1,6 +1,6 @@
 # Ishan Pakuwal
 
-> Software engineer at Microsoft building distributed background-job infrastructure, and an MIT computer science graduate (B.S. 2022). Research interests: AI safety and alignment, preference learning and RLHF, and the reliability and honesty of LLM agents.
+> Builds reliable distributed systems at Microsoft and researches whether AI agents are honest about what they do. MIT computer science graduate (B.S. 2022). Research interests: AI safety and alignment, preference learning and RLHF, and the reliability and honesty of LLM agents.
 
 Ishan builds and operates production background-execution infrastructure for Dynamics 365 at Microsoft (queues, retries, idempotency, observability, incident automation). His research spans machine learning for education (ACML 2021 Best Student Paper), surveys of agentic AI, and AI safety research on whether coding agents faithfully disclose security-relevant actions. He is based in Seattle.
 
