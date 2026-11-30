@@ -1,7 +1,53 @@
 #profile_picture {
   width: 12rem;
+  max-width: 60vw;
+  height: auto;
 }
 
 a {
   color: blue;
+}
+
+/* Keep images (book covers, figures) inside the column on small screens */
+main img {
+  max-width: 100%;
+}
+
+/* Navigation: vertical list on tablets/desktops, a wrapped row on phones */
+.site-nav a {
+  display: block;
+}
+
+.site-nav a.active {
+  font-weight: 600;
+}
+
+@media (max-width: 767.98px) {
+  .site-nav {
+    border-bottom: 1px solid #e5e5e5;
+    padding-bottom: 0.5rem;
+  }
+
+  .site-nav h6 {
+    margin-bottom: 0.25rem !important;
+  }
+
+  .site-nav a {
+    display: inline-block;
+    margin-right: 0.9rem;
+    padding: 0.2rem 0;
+  }
+}
+
+/* News list on the homepage */
+.news li {
+  margin-bottom: 0.45rem;
+  line-height: 1.45;
+}
+
+.news-year {
+  display: inline-block;
+  min-width: 2.75rem;
+  font-weight: 600;
+  color: #555;
 }
