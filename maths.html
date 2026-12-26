@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="AI-assisted work by Ishan Pakuwal on open problems in graph theory, combinatorics and related areas, with write-ups and Lean files.">
+    <meta name="description" content="AI-assisted work by Ishan Pakuwal on open problems in combinatorics, graph theory, numerical analysis and related areas, with write-ups and Lean files.">
     <meta name="author" content="Ishan Pakuwal">
     <link rel="canonical" href="https://ishanpakuwal.com/maths.html">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,14 +13,14 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Ishan Pakuwal">
     <meta property="og:title" content="Maths | Ishan Pakuwal">
-    <meta property="og:description" content="AI-assisted work by Ishan Pakuwal on open problems in graph theory, combinatorics and related areas, with write-ups and Lean files.">
+    <meta property="og:description" content="AI-assisted work by Ishan Pakuwal on open problems in combinatorics, graph theory, numerical analysis and related areas, with write-ups and Lean files.">
     <meta property="og:url" content="https://ishanpakuwal.com/maths.html">
     <meta property="og:image" content="https://ishanpakuwal.com/images/ishannew.jpg">
     <meta property="og:image:alt" content="Photo of Ishan Pakuwal">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:site" content="@IshanPakuwal">
     <meta name="twitter:title" content="Maths | Ishan Pakuwal">
-    <meta name="twitter:description" content="AI-assisted work by Ishan Pakuwal on open problems in graph theory, combinatorics and related areas, with write-ups and Lean files.">
+    <meta name="twitter:description" content="AI-assisted work by Ishan Pakuwal on open problems in combinatorics, graph theory, numerical analysis and related areas, with write-ups and Lean files.">
     <meta name="twitter:image" content="https://ishanpakuwal.com/images/ishannew.jpg">
     <title>Maths | Ishan Pakuwal</title>
     <!-- CSS only -->
@@ -72,6 +72,10 @@
                         <span class="text-muted">Proves a conjecture of Fekete, Ketcheson and Lóczi (2018) on which three-stage, third-order methods have the largest possible positivity step size. Complete Lean proof.</span>
                     </li>
                     <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/partition-model-optimality-counterexample" target="_blank" rel="noopener">Partition models in expected divergence</a><br>
+                        <span class="text-muted">Disproves a conjecture of Montúfar and Rauh (2014) that these simple models are always optimal on average. A counterexample exists with only three states. Complete Lean proof, for very small prior parameters. For the uniform prior, the counterexample is certified by a computer calculation outside Lean.</span>
+                    </li>
+                    <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/bapat-monotone-laplacian-conjectures" target="_blank" rel="noopener">Bapat's monotonicity conjectures</a><br>
                         <span class="text-muted">Disproves two 2014 conjectures with counterexamples on 4 vertices. Complete Lean proof.</span>
                     </li>
@@ -84,8 +88,20 @@
                         <span class="text-muted">Proves Conjecture 15 of Claesson, Franklín and Steingrímsson (2023). Complete Lean proof.</span>
                     </li>
                     <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/flag-eulerian-wreath-quotient" target="_blank" rel="noopener">Flag Eulerian polynomials</a><br>
+                        <span class="text-muted">Proves a conjecture of Hedmark, Hettle and Olsen (2016) that these polynomials are unimodal, through an explicit product formula that also answers a question from the same paper. Complete Lean proof.</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/lipschitz-polytope-inverse-descents" target="_blank" rel="noopener">Lipschitz polytopes of posets</a><br>
+                        <span class="text-muted">Proves a conjecture of Sanyal and Stump (2018) that counts inverse descents of permutations to describe these polytopes. Complete Lean proof. Only part of the published version of their paper could be read, so it may already settle the conjecture.</span>
+                    </li>
+                    <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/toroidal-grid-representation-number" target="_blank" rel="noopener">Grids wrapped into a torus</a><br>
                         <span class="text-muted">Disproves a conjecture of Alshammari, Kitaev and Pyatkin (2025), which said that larger toroidal grids have representation number at least 4. It is 3 for every such grid with 3 rows, and for those with 4 rows and at least 6 columns. Complete Lean proof.</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/short-chords-log-concave" target="_blank" rel="noopener">Short chords in chord diagrams</a><br>
+                        <span class="text-muted">Proves a conjecture of Cameron and Killpatrick (2019) that the counts of diagrams by number of short chords are log-concave. Complete Lean proof.</span>
                     </li>
                     <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/binary-tree-patterns-wilf-equivalence" target="_blank" rel="noopener">Two binary tree patterns</a><br>
@@ -112,6 +128,10 @@
                         <span class="text-muted">Solves two counting problems from Li and Kitaev (2026), for king permutations that avoid 321 and for Baxter king permutations. Complete Lean proof. Priority is unsettled: an earlier record with a very similar title was removed from Zenodo, and its content could not be read.</span>
                     </li>
                     <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/order-polynomial-family-W-cocomparability" target="_blank" rel="noopener">A graph family from order polynomials</a><br>
+                        <span class="text-muted">Answers a question of Dong (2020) by showing that the family is the known class of cocomparability graphs, and proves the conjecture on which trees belong to it. Complete Lean proof.</span>
+                    </li>
+                    <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/cyclic-consecutive-pattern-avoidability" target="_blank" rel="noopener">Consecutive patterns in cyclic permutations</a><br>
                         <span class="text-muted">Proves a conjecture of Rupert Li (2022) on the smallest unavoidable sets of patterns, and answers a question from the same paper. Complete Lean proof.</span>
                     </li>
@@ -128,13 +148,21 @@
                         <span class="text-muted">A 4-vertex counterexample for a question of Hogben and Reinhart (2021). Complete Lean proof. It conflicts with computer checks cited in their survey, and the reason is not known.</span>
                     </li>
                     <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/centered-fd-advection-counterexample" target="_blank" rel="noopener">Centered finite differences for advection</a><br>
+                        <span class="text-muted">Disproves, as worded, a conjecture of Hadjimichael, Ketcheson and Lóczi (2021), using two 5-point schemes. Complete Lean proof. The conjecture is still open for the standard schemes.</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/type-b-indivisible-noncrossing" target="_blank" rel="noopener">Type B noncrossing partitions</a><br>
+                        <span class="text-muted">Proves two conjectures of Mühle, Nadeau and Williams (2020) that count k-indivisible noncrossing partitions of type B. Hand proof, no Lean yet.</span>
+                    </li>
+                    <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/ore-subcubic-trees" target="_blank" rel="noopener">Subcubic spanning trees</a><br>
                         <span class="text-muted">Answers a question of Wang and Wu (2026) with a yes. Only some steps are checked in Lean. Relies on parts of their preprint.</span>
                     </li>
                 </ol>
 
                 <p class="mt-4 mb-2"><b>Partial solves</b></p>
-                <ol class="pl-4 essays" start="20">
+                <ol class="pl-4 essays" start="27">
                     <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/crossfit-lrt-split-counterexample" target="_blank" rel="noopener">The 50/50 split in cross-fit likelihood ratio tests</a><br>
                         <span class="text-muted">Disproves a conjecture of Dunn, Ramdas, Balakrishnan and Wasserman (2023): at very small significance levels, an uneven split gives smaller confidence sets on average. Complete Lean proof. Moderate levels are still open.</span>
@@ -156,8 +184,16 @@
                         <span class="text-muted">Proves one half of a conjecture in Yang's PhD thesis (2021): this scheduling problem is weakly NP-hard. The reduction is checked in Lean, and the standard NP-hardness steps around it are by hand. The other half is still open.</span>
                     </li>
                     <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/singer-cycles-tridiagonal-matrices" target="_blank" rel="noopener">Singer cycles from path matrices</a><br>
+                        <span class="text-muted">Proves one conjecture of Farrokhi (2019) and one direction of a second, on when certain tridiagonal matrices over finite fields have the largest possible order. Complete Lean proof. The other direction of the second conjecture is still open.</span>
+                    </li>
+                    <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/replacer-fixation-baseline-counterexample" target="_blank" rel="noopener">Replacers in the Moran process</a><br>
                         <span class="text-muted">Answers a question of Pecho and coauthors (2026) with a no: on a 6-vertex graph, very unfit invaders beat the baseline. Complete Lean proof. The range just above neutral fitness is still open.</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/wilf-vs-cross-equivalence" target="_blank" rel="noopener">Wilf equivalence and cross equivalence</a><br>
+                        <span class="text-muted">On a question of Hadjiloucas, Michos and Savvidou (2018). Two permutations of length 6 are cross equivalent but not Wilf equivalent, with a complete Lean proof. The reverse implication is checked by computer up to length 8 and is still open in general.</span>
                     </li>
                     <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/level-matrix-distinct-eigenvalues" target="_blank" rel="noopener">Trees with few distinct level eigenvalues</a><br>
@@ -182,6 +218,10 @@
                     <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/irreducible-bicrucial-lengths" target="_blank" rel="noopener">Irreducible bicrucial permutations</a><br>
                         <span class="text-muted">On a question of Avgustinovich, Kitaev and Taranenko (2023). An example of length 10 shows that lengths other than the two they named do occur. Complete Lean proof. Which lengths occur in general is still open.</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/perfect-matching-3-designs-smallest" target="_blank" rel="noopener">The smallest 3-designs of perfect matchings</a><br>
+                        <span class="text-muted">On a question of Bamberg and Klawuhn (2026) that others had already answered. The new part is that the smallest non-trivial example has 12 points. Complete Lean proof.</span>
                     </li>
                 </ol>
                 <p>The <a href="https://github.com/ishanpakuwal/open-math-proofs#readme" target="_blank" rel="noopener">repository's front page</a> has the exact statements, what Lean does and does not cover, and notes on earlier claims. If you find an error or an earlier proof, please <a href="https://github.com/ishanpakuwal/open-math-proofs/issues" target="_blank" rel="noopener">open an issue</a>.</p>
