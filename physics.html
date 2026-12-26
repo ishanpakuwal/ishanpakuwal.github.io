@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AI-assisted work by Ishan Pakuwal on open problems in physics, with write-ups and Lean files.">
+    <meta name="author" content="Ishan Pakuwal">
+    <link rel="canonical" href="https://ishanpakuwal.com/physics.html">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ishan Pakuwal">
+    <meta property="og:title" content="Physics | Ishan Pakuwal">
+    <meta property="og:description" content="AI-assisted work by Ishan Pakuwal on open problems in physics, with write-ups and Lean files.">
+    <meta property="og:url" content="https://ishanpakuwal.com/physics.html">
+    <meta property="og:image" content="https://ishanpakuwal.com/images/ishannew.jpg">
+    <meta property="og:image:alt" content="Photo of Ishan Pakuwal">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@IshanPakuwal">
+    <meta name="twitter:title" content="Physics | Ishan Pakuwal">
+    <meta name="twitter:description" content="AI-assisted work by Ishan Pakuwal on open problems in physics, with write-ups and Lean files.">
+    <meta name="twitter:image" content="https://ishanpakuwal.com/images/ishannew.jpg">
+    <title>Physics | Ishan Pakuwal</title>
+    <!-- CSS only -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+        integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body class="site">
+    <div class="container-fluid px-3 px-md-5 py-3 py-md-5">
+        <div class="row">
+            <!-- Menu -->
+            <nav class="col-12 col-md-2 col-xl-1 site-nav mb-4 mb-md-0" aria-label="Site">
+                <h6 class="m-0 p-0">Ishan Pakuwal</h6>
+                <a href="./index.html">Home</a>
+                <a href="./writing.html">Writing</a>
+                <a href="./projects.html">Projects</a>
+                <a href="./maths.html">Maths</a>
+                <a href="./physics.html" class="active" aria-current="page">Physics</a>
+                <a href="./books.html">Books</a>
+                <a href="./courses.html">Coursework</a>
+                <a href="./art.html">Art</a>
+            </nav>
+
+            <!-- Content -->
+            <main class="col-12 col-md-9 col-lg-7 col-xl-6">
+            <div class="text-left">
+                <p>AI-assisted work on open problems in physics, with proofs checked in Lean wherever possible.</p>
+
+                <p>All write-ups, Lean files and check scripts: <a href="https://github.com/ishanpakuwal/open-math-proofs" target="_blank" rel="noopener">open-math-proofs on GitHub</a>.</p>
+
+                <p>The list is ordered by significance and completeness of proof. "Complete Lean proof" means that the result stated here has been checked in full by the Lean proof assistant.</p>
+
+                <p class="mt-4 mb-2"><b>Full solves</b></p>
+                <ol class="pl-4 essays">
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/noisy-state-discrimination-tradeoff" target="_blank" rel="noopener">Telling two noisy quantum states apart</a><br>
+                        <span class="text-muted">Proves a conjecture of Schmid and Spekkens (2018) on how well quantum theory lets two noisy states be told apart. Their formula is the best possible, and in every finite dimension, not only for qubits. Complete Lean proof. Tavakoli, Zambrini Cruzeiro, Uola and Abbott had confirmed the formula numerically in 2021, and the exact proof is what is new here.</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/qubit-optimal-probe-states" target="_blank" rel="noopener">Best probe states for a qubit detector</a><br>
+                        <span class="text-muted">Disproves a conjecture of Xiao, Wang, Dong and Zhang (2022) that sets of M optimal probe states for one qubit exist only for M = 4, 6, 8, 12 and 20, the Platonic solids. They exist exactly for M = 4 and every M from 6 up. Complete Lean proof, starting from the conditions in their paper. Mimura had proved the underlying geometry in 1990, and the link to the conjecture is what is new here.</span>
+                    </li>
+                </ol>
+
+                <p>The <a href="https://github.com/ishanpakuwal/open-math-proofs#physics" target="_blank" rel="noopener">repository's Physics section</a> has the exact statements, what Lean does and does not cover, and notes on earlier claims. If you find an error or an earlier proof, please <a href="https://github.com/ishanpakuwal/open-math-proofs/issues" target="_blank" rel="noopener">open an issue</a>.</p>
+            </div>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>
