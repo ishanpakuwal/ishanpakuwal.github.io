@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AI-assisted work by Ishan Pakuwal on open problems in graph theory and combinatorics, with write-ups and Lean files.">
+    <meta name="author" content="Ishan Pakuwal">
+    <link rel="canonical" href="https://ishanpakuwal.com/maths.html">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ishan Pakuwal">
+    <meta property="og:title" content="Maths | Ishan Pakuwal">
+    <meta property="og:description" content="AI-assisted work by Ishan Pakuwal on open problems in graph theory and combinatorics, with write-ups and Lean files.">
+    <meta property="og:url" content="https://ishanpakuwal.com/maths.html">
+    <meta property="og:image" content="https://ishanpakuwal.com/images/ishannew.jpg">
+    <meta property="og:image:alt" content="Photo of Ishan Pakuwal">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@IshanPakuwal">
+    <meta name="twitter:title" content="Maths | Ishan Pakuwal">
+    <meta name="twitter:description" content="AI-assisted work by Ishan Pakuwal on open problems in graph theory and combinatorics, with write-ups and Lean files.">
+    <meta name="twitter:image" content="https://ishanpakuwal.com/images/ishannew.jpg">
+    <title>Maths | Ishan Pakuwal</title>
+    <!-- CSS only -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+        integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body class="site">
+    <div class="container-fluid px-3 px-md-5 py-3 py-md-5">
+        <div class="row">
+            <!-- Menu -->
+            <nav class="col-12 col-md-2 col-xl-1 site-nav mb-4 mb-md-0" aria-label="Site">
+                <h6 class="m-0 p-0">Ishan Pakuwal</h6>
+                <a href="./index.html">Home</a>
+                <a href="./writing.html">Writing</a>
+                <a href="./projects.html">Projects</a>
+                <a href="./maths.html" class="active" aria-current="page">Maths</a>
+                <a href="./books.html">Books</a>
+                <a href="./courses.html">Coursework</a>
+                <a href="./art.html">Art</a>
+            </nav>
+
+            <!-- Content -->
+            <main class="col-12 col-md-9 col-lg-7 col-xl-6">
+            <div class="text-left">
+                <p>Like California in the 1850s, this has been a gold rush period for AI-assisted proofs. The following are records of my compute tackling unsolved math problems. Please note that the results are AI-assisted and may not have been fully verified by a human reviewer. Best efforts have been made to provide a complete Lean proof wherever possible.</p>
+
+                <p>All write-ups, Lean files and check scripts: <a href="https://github.com/ishanpakuwal/open-math-proofs" target="_blank" rel="noopener">open-math-proofs on GitHub</a>.</p>
+
+                <p class="mt-4 mb-2"><b>Results</b></p>
+                <ol class="pl-4 essays">
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/nath-paul-distance-laplacian" target="_blank" rel="noopener">The Nath–Paul conjecture</a><br>
+                        <span class="text-muted">Proves a 2014 conjecture on the largest distance Laplacian eigenvalue of a tree. Hand proof, no Lean.</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/few-inversions-conjecture-15" target="_blank" rel="noopener">Permutations with few inversions</a><br>
+                        <span class="text-muted">Proves Conjecture 15 of Claesson, Franklín and Steingrímsson (2023). Hand proof, no Lean.</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/bapat-monotone-laplacian-conjectures" target="_blank" rel="noopener">Bapat's monotonicity conjectures</a><br>
+                        <span class="text-muted">Disproves two 2014 conjectures with counterexamples on 4 vertices. Counterexamples checked in Lean.</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/algebraic-connectivity-eccentricity" target="_blank" rel="noopener">Algebraic connectivity and far-apart vertices</a><br>
+                        <span class="text-muted">Proves a conjecture of Barrett, Evans, Hall and Kempton (2022). Conjecture checked in Lean. Priority is unsettled: an earlier record with a matching title was removed from Zenodo, and its content could not be read.</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/binary-tree-patterns-wilf-equivalence" target="_blank" rel="noopener">Two binary tree patterns</a><br>
+                        <span class="text-muted">Proves that two patterns from Gregor, Mütze and Namrata (2023) are avoided by equally many trees. Checked in Lean. The bijection they asked for is still open. Priority is unsettled: a possibly related Zenodo record was removed, and its content could not be read.</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/wild-ramsey" target="_blank" rel="noopener">Wild-matching Ramsey numbers of cycles</a><br>
+                        <span class="text-muted">Exact values for the 5-cycle and 6-cycle against longer cycles. Hand proof, with the smaller cases settled by a SAT solver. No Lean.</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/ore-subcubic-trees" target="_blank" rel="noopener">Subcubic spanning trees</a><br>
+                        <span class="text-muted">Answers a question of Wang and Wu (2026) with a yes. Some steps checked in Lean. Relies on parts of their preprint.</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/tree-distance-eigenvalue-minus-one" target="_blank" rel="noopener">The distance eigenvalue −1 of a family of trees</a><br>
+                        <span class="text-muted">Answers a question of Zhang and Lin (2021) with a yes. Checked in Lean, for matrices defined recursively.</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/level-matrix-distinct-eigenvalues" target="_blank" rel="noopener">Trees with few distinct level eigenvalues</a><br>
+                        <span class="text-muted">A partial answer to a question of Dossou-Olory (2023), covering 3 and 4 distinct eigenvalues. Only two special cases checked in Lean. One side remark had already been made by others.</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/distance-laplacian-digraph-arc-addition" target="_blank" rel="noopener">Adding an arc to a digraph</a><br>
+                        <span class="text-muted">A 4-vertex counterexample for a question of Hogben and Reinhart (2021). Checked in Lean. It conflicts with computer checks cited in their survey, and the reason is not known.</span>
+                    </li>
+                </ol>
+                <p>The <a href="https://github.com/ishanpakuwal/open-math-proofs#readme" target="_blank" rel="noopener">repository's front page</a> has the exact statements, what Lean does and does not cover, and notes on earlier claims. If you find an error or an earlier proof, please <a href="https://github.com/ishanpakuwal/open-math-proofs/issues" target="_blank" rel="noopener">open an issue</a>.</p>
+            </div>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>
