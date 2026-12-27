@@ -52,7 +52,7 @@
 
                 <p>All write-ups, Lean files and check scripts: <a href="https://github.com/ishanpakuwal/open-math-proofs" target="_blank" rel="noopener">open-math-proofs on GitHub</a>.</p>
 
-                <p>Each list is ordered by significance and completeness of proof. "Complete Lean proof" means that the result stated here has been checked in full by the Lean proof assistant.</p>
+                <p>Every result under "Full solves" has a complete Lean proof: the Lean proof assistant has checked the whole main result, with nothing assumed. Results that settle the whole question, but have a gap in the Lean proof, are listed separately after them. Each list is ordered by significance.</p>
 
                 <p class="mt-4 mb-2"><b>Full solves</b></p>
                 <ol class="pl-4 essays">
@@ -78,28 +78,40 @@
                     </li>
                     <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/two-sided-invisibility" target="_blank" rel="noopener">A layer that is invisible from both sides</a><br>
-                        <span class="text-muted">Disproves a conjecture of Mostafazadeh (2016) on Bessel functions, which was used to say when a layer with balanced gain and loss is exactly invisible to waves from both sides. The layer can also be invisible at wavelengths that the paper's list leaves out. Lean checks the counterexample and that the layer is then invisible from both sides. That there are infinitely many such cases is proved by hand. This is a fact about the standard model, not a practical device.</span>
+                        <span class="text-muted">Disproves a conjecture of Mostafazadeh (2016) on Bessel functions, which was used to say when a layer with balanced gain and loss is exactly invisible to waves from both sides. The layer can also be invisible at wavelengths that the paper's list leaves out. Complete Lean proof of the counterexample and of the invisibility. A further result, that there are infinitely many such cases, is proved by hand. This is a fact about the standard model, not a practical device.</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/dimer-boundary-monomers" target="_blank" rel="noopener">Covering a grid with dimers</a><br>
+                        <span class="text-muted">Proves a conjecture of Allegra (2015) on the dimer model, which counts the ways to cover a square grid with two-site molecules. When two sites on the boundary are left empty, the count is always divisible by a certain large number, which explains a pattern seen in the tables of the paper. Complete Lean proof. This is an exact counting statement about an idealised lattice model, not a prediction about nature.</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/principal-chiral-identity" target="_blank" rel="noopener">An identity from quantum field theory</a><br>
+                        <span class="text-muted">Proves an identity that Mariño and Reis (2020) had checked numerically for many values of N but could not prove. It holds for every N from 2 up, and confirms that two known calculations in a model called the principal chiral field agree. Complete Lean proof of the identity. The two calculations themselves are taken from the literature, and the published version of the paper was not read.</span>
+                    </li>
+                </ol>
+
+                <p class="mt-4 mb-2"><b>Solved, Lean incomplete</b></p>
+                <ol class="pl-4 essays" start="9">
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/ginibre-product-overlap" target="_blank" rel="noopener">Eigenvectors of a product of random matrices</a><br>
+                        <span class="text-muted">Proves a conjecture of Burda, Spisak and Vivo (2017): an exact formula for how far, on average, the eigenvectors of a product of random matrices are from being perpendicular. It holds for every matrix size and any number of matrices. Such products are used to model waves passing through many random layers. Lean checks the average in the triangular form that the paper starts from. The reduction to that form is a known theorem and is done by hand. This is a result about a standard model, not a prediction for a particular system.</span>
                     </li>
                     <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/qutrit-sics-estimation-fidelity" target="_blank" rel="noopener">Telling symmetric qutrit measurements apart</a><br>
                         <span class="text-muted">Proves a conjecture of Zhu (2022) on symmetric measurements (SICs) of a three-level quantum system: two of them estimate a state from three copies equally well only if they are equivalent. It also gives a simple formula for how well each one does. Checked in Lean, assuming one published theorem, the classification of these measurements by Hughston and Salamon.</span>
                     </li>
                     <li>
-                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/principal-chiral-identity" target="_blank" rel="noopener">An identity from quantum field theory</a><br>
-                        <span class="text-muted">Proves an identity that Mariño and Reis (2020) had checked numerically for many values of N but could not prove. It holds for every N from 2 up, and confirms that two known calculations in a model called the principal chiral field agree. Complete Lean proof of the identity. The two calculations themselves are taken from the literature, and the published version of the paper was not read.</span>
-                    </li>
-                    <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/qubit-optimal-probe-states" target="_blank" rel="noopener">Best probe states for a qubit detector</a><br>
-                        <span class="text-muted">Disproves a conjecture of Xiao, Wang, Dong and Zhang (2022) that sets of M optimal probe states for one qubit exist only for M = 4, 6, 8, 12 and 20, the Platonic solids. They exist exactly for M = 4 and every M from 6 up. Complete Lean proof, starting from the conditions in their paper. Mimura had proved the underlying geometry in 1990, and the link to the conjecture is what is new here.</span>
+                        <span class="text-muted">Disproves a conjecture of Xiao, Wang, Dong and Zhang (2022) that sets of M optimal probe states for one qubit exist only for M = 4, 6, 8, 12 and 20, the Platonic solids. They exist exactly for M = 4 and every M from 6 up. The Lean proof starts from the conditions in their paper. That those conditions describe the optimal states is a theorem of the paper and is not checked in Lean. Mimura had proved the underlying geometry in 1990, and the link to the conjecture is what is new here.</span>
                     </li>
                     <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/partial-boolean-algebra-exclusivity" target="_blank" rel="noopener">The logic of quantum measurements</a><br>
-                        <span class="text-muted">Disproves two conjectures of Abramsky and Barbosa (2021) on events that exclude each other, in the framework of partial Boolean algebras: a principle about probabilities turns out to be weaker than the matching principle of logic. Complete Lean proof. This is about the mathematical framework, not about how nature behaves.</span>
+                        <span class="text-muted">Disproves two conjectures of Abramsky and Barbosa (2021) on events that exclude each other, in the framework of partial Boolean algebras: a principle about probabilities turns out to be weaker than the matching principle of logic. Lean checks the first disproof in full. For the second, one step uses a property of the paper's construction, taken from a theorem in the paper and not checked in Lean. This is about the mathematical framework, not about how nature behaves.</span>
                     </li>
                 </ol>
 
                 <p class="mt-4 mb-2"><b>Partial solves</b></p>
-                <ol class="pl-4 essays" start="11">
+                <ol class="pl-4 essays" start="13">
                     <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/ppt-metrology-bound" target="_blank" rel="noopener">Bound entanglement in precision measurement</a><br>
                         <span class="text-muted">On a conjecture of Pál, Tóth, Bene and Vértesi (2021) about how much a weak form of entanglement, called bound entanglement, can improve precision measurements. The conjectured maximum is proved for states with a certain parity symmetry. For all the others, a limit within 3.5% of it is proved. Complete Lean proof of these limits. The exact maximum for the other states is still open.</span>
