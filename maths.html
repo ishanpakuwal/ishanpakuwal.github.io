@@ -52,7 +52,7 @@
 
                 <p>All write-ups, Lean files and check scripts: <a href="https://github.com/ishanpakuwal/open-math-proofs" target="_blank" rel="noopener">open-math-proofs on GitHub</a>.</p>
 
-                <p>Each list is ordered by significance and completeness of proof. "Complete Lean proof" means that the result stated here has been checked in full by the Lean proof assistant.</p>
+                <p>Every result under "Full solves" has a complete Lean proof: the Lean proof assistant has checked the whole main result, with nothing assumed. Results that settle the whole question, but have a gap in the Lean proof, are listed separately after them. Each list is ordered by significance.</p>
 
                 <p class="mt-4 mb-2"><b>Full solves</b></p>
                 <ol class="pl-4 essays">
@@ -220,6 +220,10 @@
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/centered-fd-advection-counterexample" target="_blank" rel="noopener">Centered finite differences for advection</a><br>
                         <span class="text-muted">Disproves, as worded, a conjecture of Hadjimichael, Ketcheson and Lóczi (2021), using two 5-point schemes. Complete Lean proof. The conjecture is still open for the standard schemes.</span>
                     </li>
+                </ol>
+
+                <p class="mt-4 mb-2"><b>Solved, Lean incomplete</b></p>
+                <ol class="pl-4 essays" start="42">
                     <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/type-b-indivisible-noncrossing" target="_blank" rel="noopener">Type B noncrossing partitions</a><br>
                         <span class="text-muted">Proves two conjectures of Mühle, Nadeau and Williams (2020) that count k-indivisible noncrossing partitions of type B. The counts are proved in Lean, assuming one published theorem of Krattenthaler and Müller. The rest is proved by hand. An earlier GitHub write-up (MathNotSlop, 23 December 2026) states proofs of both conjectures. Its proof was not read.</span>
