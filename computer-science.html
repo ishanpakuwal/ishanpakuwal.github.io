@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AI-assisted work by Ishan Pakuwal on open problems in computer science, with write-ups and Lean files.">
+    <meta name="author" content="Ishan Pakuwal">
+    <link rel="canonical" href="https://ishanpakuwal.com/computer-science.html">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ishan Pakuwal">
+    <meta property="og:title" content="Computer science | Ishan Pakuwal">
+    <meta property="og:description" content="AI-assisted work by Ishan Pakuwal on open problems in computer science, with write-ups and Lean files.">
+    <meta property="og:url" content="https://ishanpakuwal.com/computer-science.html">
+    <meta property="og:image" content="https://ishanpakuwal.com/images/ishannew.jpg">
+    <meta property="og:image:alt" content="Photo of Ishan Pakuwal">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@IshanPakuwal">
+    <meta name="twitter:title" content="Computer science | Ishan Pakuwal">
+    <meta name="twitter:description" content="AI-assisted work by Ishan Pakuwal on open problems in computer science, with write-ups and Lean files.">
+    <meta name="twitter:image" content="https://ishanpakuwal.com/images/ishannew.jpg">
+    <title>Computer science | Ishan Pakuwal</title>
+    <!-- CSS only -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+        integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body class="site">
+    <div class="container-fluid px-3 px-md-5 py-3 py-md-5">
+        <div class="row">
+            <!-- Menu -->
+            <nav class="col-12 col-md-2 col-xl-1 site-nav mb-4 mb-md-0" aria-label="Site">
+                <h6 class="m-0 p-0">Ishan Pakuwal</h6>
+                <a href="./index.html">Home</a>
+                <a href="./writing.html">Writing</a>
+                <a href="./projects.html">Projects</a>
+                <a href="./maths.html">Maths</a>
+                <a href="./physics.html">Physics</a>
+                <a href="./computer-science.html" class="active" aria-current="page">Computer science</a>
+                <a href="./books.html">Books</a>
+                <a href="./courses.html">Coursework</a>
+                <a href="./art.html">Art</a>
+            </nav>
+
+            <!-- Content -->
+            <main class="col-12 col-md-9 col-lg-7 col-xl-6">
+            <div class="text-left">
+                <p>AI-assisted work on open problems in computer science.</p>
+
+                <p>All write-ups, Lean files and check scripts: <a href="https://github.com/ishanpakuwal/open-math-proofs" target="_blank" rel="noopener">open-math-proofs on GitHub</a>.</p>
+
+                <p>Every result here has a complete Lean proof: the Lean proof assistant has checked the whole main result, with nothing assumed. The list is ordered by significance.</p>
+
+                <p class="mt-4 mb-2"><b>Full solves</b></p>
+                <ol class="pl-4 essays">
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/grain-correcting-codes-fractional-covering" target="_blank" rel="noopener">A limit on codes for magnetic recording</a><br>
+                        <span class="text-muted">Proves a conjecture of Kashyap and Zémor (2013) on codes that correct the errors caused by grains in magnetic storage. It gives an upper bound on the size of such a code for any number of errors. They had proved it for up to three. Complete Lean proof. A stronger conjecture in the same paper is still open.</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/second-cycle-through-vertex-set" target="_blank" rel="noopener">A second cycle through chosen points of a network</a><br>
+                        <span class="text-muted">Proves two equivalent conjectures of Abu-Affash, Carmi and Parush Tzur (2014). If a cycle in a graph visits exactly a chosen set of vertices, and the graph stays connected without the edges of the cycle, then a different cycle also passes through all of them. Complete Lean proof, including a known theorem of Cameron and Thomassen that it relies on. By a theorem in the same paper, not checked in Lean, this also completes the proof that a known approximation algorithm for strongly connected networks is within a factor of 3/2 of the best on symmetric networks. Vetta had already reached that factor with a more complicated algorithm. The published version of the paper could not be read.</span>
+                    </li>
+                </ol>
+
+                <p>The <a href="https://github.com/ishanpakuwal/open-math-proofs#computer-science" target="_blank" rel="noopener">repository's Computer science section</a> has the exact statements, what Lean does and does not cover, and notes on earlier claims. If you find an error or an earlier proof, please <a href="https://github.com/ishanpakuwal/open-math-proofs/issues" target="_blank" rel="noopener">open an issue</a>.</p>
+            </div>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>
