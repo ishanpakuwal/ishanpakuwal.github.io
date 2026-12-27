@@ -65,6 +65,10 @@
                         <span class="text-muted">Proves a conjecture of Schmid and Spekkens (2018) on how well quantum theory lets two noisy states be told apart. Their formula is the best possible, and in every finite dimension, not only for qubits. Complete Lean proof. Tavakoli, Zambrini Cruzeiro, Uola and Abbott had confirmed the formula numerically in 2021, and the exact proof is what is new here.</span>
                     </li>
                     <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/two-sided-invisibility" target="_blank" rel="noopener">A layer that is invisible from both sides</a><br>
+                        <span class="text-muted">Disproves a conjecture of Mostafazadeh (2016) on Bessel functions, which was used to say when a layer with balanced gain and loss is exactly invisible to waves from both sides. The layer can also be invisible at wavelengths that the paper's list leaves out. Lean checks the counterexample and that the layer is then invisible from both sides. That there are infinitely many such cases is proved by hand. This is a fact about the standard model, not a practical device.</span>
+                    </li>
+                    <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/qutrit-sics-estimation-fidelity" target="_blank" rel="noopener">Telling symmetric qutrit measurements apart</a><br>
                         <span class="text-muted">Proves a conjecture of Zhu (2022) on symmetric measurements (SICs) of a three-level quantum system: two of them estimate a state from three copies equally well only if they are equivalent. It also gives a simple formula for how well each one does. Checked in Lean, assuming one published theorem, the classification of these measurements by Hughston and Salamon.</span>
                     </li>
@@ -72,10 +76,14 @@
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/qubit-optimal-probe-states" target="_blank" rel="noopener">Best probe states for a qubit detector</a><br>
                         <span class="text-muted">Disproves a conjecture of Xiao, Wang, Dong and Zhang (2022) that sets of M optimal probe states for one qubit exist only for M = 4, 6, 8, 12 and 20, the Platonic solids. They exist exactly for M = 4 and every M from 6 up. Complete Lean proof, starting from the conditions in their paper. Mimura had proved the underlying geometry in 1990, and the link to the conjecture is what is new here.</span>
                     </li>
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/partial-boolean-algebra-exclusivity" target="_blank" rel="noopener">The logic of quantum measurements</a><br>
+                        <span class="text-muted">Disproves two conjectures of Abramsky and Barbosa (2021) on events that exclude each other, in the framework of partial Boolean algebras: a principle about probabilities turns out to be weaker than the matching principle of logic. Complete Lean proof. This is about the mathematical framework, not about how nature behaves.</span>
+                    </li>
                 </ol>
 
                 <p class="mt-4 mb-2"><b>Partial solves</b></p>
-                <ol class="pl-4 essays" start="5">
+                <ol class="pl-4 essays" start="7">
                     <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/ppt-metrology-bound" target="_blank" rel="noopener">Bound entanglement in precision measurement</a><br>
                         <span class="text-muted">On a conjecture of Pál, Tóth, Bene and Vértesi (2021) about how much a weak form of entanglement, called bound entanglement, can improve precision measurements. The conjectured maximum is proved for states with a certain parity symmetry. For all the others, a limit within 3.5% of it is proved. Complete Lean proof of these limits. The exact maximum for the other states is still open.</span>
