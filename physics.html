@@ -65,12 +65,24 @@
                         <span class="text-muted">Proves a conjecture of Schmid and Spekkens (2018) on how well quantum theory lets two noisy states be told apart. Their formula is the best possible, and in every finite dimension, not only for qubits. Complete Lean proof. Tavakoli, Zambrini Cruzeiro, Uola and Abbott had confirmed the formula numerically in 2021, and the exact proof is what is new here.</span>
                     </li>
                     <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/preisach-output-distribution" target="_blank" rel="noopener">The output of a model of hysteresis</a><br>
+                        <span class="text-muted">Proves a formula that Schubert and Radons (2017) found from simulations but could not prove. It gives the long-run distribution of the output of the symmetric Preisach model, a standard model of hysteresis in magnets and other materials, when the inputs are random and independent of each other. Complete Lean proof. This is a theorem about the model, not a prediction for a particular material, and inputs with memory are not covered.</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/lemniscate-choreographies" target="_blank" rel="noopener">Bodies chasing each other on a figure eight</a><br>
+                        <span class="text-muted">Proves conjectures of Lopez Vieyra and Turbiner (2021): any odd number of equal bodies, three or more, can follow one another around the figure-eight curve of Bernoulli under a specific force law, and the quantities they listed stay constant. Complete Lean proof. The force law is a mathematical model, not gravity, and nothing is claimed about stability. The paper also expects 8n − 1 independent constants for 2n + 1 bodies, which is still open. The published version of the paper was not read.</span>
+                    </li>
+                    <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/two-sided-invisibility" target="_blank" rel="noopener">A layer that is invisible from both sides</a><br>
                         <span class="text-muted">Disproves a conjecture of Mostafazadeh (2016) on Bessel functions, which was used to say when a layer with balanced gain and loss is exactly invisible to waves from both sides. The layer can also be invisible at wavelengths that the paper's list leaves out. Lean checks the counterexample and that the layer is then invisible from both sides. That there are infinitely many such cases is proved by hand. This is a fact about the standard model, not a practical device.</span>
                     </li>
                     <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/qutrit-sics-estimation-fidelity" target="_blank" rel="noopener">Telling symmetric qutrit measurements apart</a><br>
                         <span class="text-muted">Proves a conjecture of Zhu (2022) on symmetric measurements (SICs) of a three-level quantum system: two of them estimate a state from three copies equally well only if they are equivalent. It also gives a simple formula for how well each one does. Checked in Lean, assuming one published theorem, the classification of these measurements by Hughston and Salamon.</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/principal-chiral-identity" target="_blank" rel="noopener">An identity from quantum field theory</a><br>
+                        <span class="text-muted">Proves an identity that Mariño and Reis (2020) had checked numerically for many values of N but could not prove. It holds for every N from 2 up, and confirms that two known calculations in a model called the principal chiral field agree. Complete Lean proof of the identity. The two calculations themselves are taken from the literature, and the published version of the paper was not read.</span>
                     </li>
                     <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/qubit-optimal-probe-states" target="_blank" rel="noopener">Best probe states for a qubit detector</a><br>
@@ -83,7 +95,7 @@
                 </ol>
 
                 <p class="mt-4 mb-2"><b>Partial solves</b></p>
-                <ol class="pl-4 essays" start="7">
+                <ol class="pl-4 essays" start="10">
                     <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/ppt-metrology-bound" target="_blank" rel="noopener">Bound entanglement in precision measurement</a><br>
                         <span class="text-muted">On a conjecture of Pál, Tóth, Bene and Vértesi (2021) about how much a weak form of entanglement, called bound entanglement, can improve precision measurements. The conjectured maximum is proved for states with a certain parity symmetry. For all the others, a limit within 3.5% of it is proved. Complete Lean proof of these limits. The exact maximum for the other states is still open.</span>
