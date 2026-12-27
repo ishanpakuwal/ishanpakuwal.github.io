@@ -45,7 +45,7 @@ Ishan builds and operates production background-execution infrastructure for Dyn
 - [Writing](https://ishanpakuwal.com/writing.html): Essays on CS, AI, and philosophy ([Million Pearls on Substack](https://millionpearls.substack.com/))
 - [Maths](https://ishanpakuwal.com/maths.html): AI-assisted work on open math problems, with write-ups and Lean files on [GitHub](https://github.com/ishanpakuwal/open-math-proofs)
 - [Physics](https://ishanpakuwal.com/physics.html): AI-assisted work on open problems in physics, with write-ups and Lean files on [GitHub](https://github.com/ishanpakuwal/open-math-proofs)
-- [Computer science](https://ishanpakuwal.com/computer-science.html): AI-assisted work on open problems in computer science, with write-ups and Lean files on [GitHub](https://github.com/ishanpakuwal/open-math-proofs)
+- [CS](https://ishanpakuwal.com/computer-science.html): AI-assisted work on open problems in computer science, with write-ups and Lean files on [GitHub](https://github.com/ishanpakuwal/open-math-proofs)
 - [Coursework](https://ishanpakuwal.com/courses.html): MIT and Stanford courses
 - [Books](https://ishanpakuwal.com/books.html): Reading list by year
 - [Art](https://ishanpakuwal.com/art.html): Interactive pieces, including a 3D rose
