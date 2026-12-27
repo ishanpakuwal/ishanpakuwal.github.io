@@ -52,7 +52,7 @@
 
                 <p>All write-ups, Lean files and check scripts: <a href="https://github.com/ishanpakuwal/open-math-proofs" target="_blank" rel="noopener">open-math-proofs on GitHub</a>.</p>
 
-                <p>The list is ordered by significance and completeness of proof. "Complete Lean proof" means that the result stated here has been checked in full by the Lean proof assistant.</p>
+                <p>Each list is ordered by significance and completeness of proof. "Complete Lean proof" means that the result stated here has been checked in full by the Lean proof assistant.</p>
 
                 <p class="mt-4 mb-2"><b>Full solves</b></p>
                 <ol class="pl-4 essays">
@@ -71,6 +71,18 @@
                     <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/qubit-optimal-probe-states" target="_blank" rel="noopener">Best probe states for a qubit detector</a><br>
                         <span class="text-muted">Disproves a conjecture of Xiao, Wang, Dong and Zhang (2022) that sets of M optimal probe states for one qubit exist only for M = 4, 6, 8, 12 and 20, the Platonic solids. They exist exactly for M = 4 and every M from 6 up. Complete Lean proof, starting from the conditions in their paper. Mimura had proved the underlying geometry in 1990, and the link to the conjecture is what is new here.</span>
+                    </li>
+                </ol>
+
+                <p class="mt-4 mb-2"><b>Partial solves</b></p>
+                <ol class="pl-4 essays" start="5">
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/ppt-metrology-bound" target="_blank" rel="noopener">Bound entanglement in precision measurement</a><br>
+                        <span class="text-muted">On a conjecture of Pál, Tóth, Bene and Vértesi (2021) about how much a weak form of entanglement, called bound entanglement, can improve precision measurements. The conjectured maximum is proved for states with a certain parity symmetry. For all the others, a limit within 3.5% of it is proved. Complete Lean proof of these limits. The exact maximum for the other states is still open.</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/dual-unitary-transfer-matrix" target="_blank" rel="noopener">Entanglement in a family of quantum circuits</a><br>
+                        <span class="text-muted">On a conjecture of Reid and Bertini (2021) about dual-unitary circuits. It is false as written, and a corrected version, about eigenvalues instead of singular values, is proved, with its second part only for some system sizes. Only some of the steps are checked in Lean, and the rest is proved by hand. The second part is still open for the other sizes.</span>
                     </li>
                 </ol>
 
