@@ -274,6 +274,10 @@
                         <span class="text-muted">Proves an inequality that Jain and coauthors (AISTATS 2022) conjectured and had checked by computer up to 200. Complete Lean proof. An earlier preprint (DannyExperiments, 27 November 2026) states a proof of a sharper inequality. Only its abstract was read.</span>
                     </li>
                     <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/upgma-neme-linear-approximation" target="_blank" rel="noopener">How far UPGMA can be from the best tree</a><br>
+                        <span class="text-muted">Proves a conjecture of Moulton, Spillner and Wu (2018) about UPGMA, a widely used way to build a tree from distances by joining the two closest groups again and again. Give every tree the score used in normalized equidistant minimum evolution, where a lower score is better. They conjectured that the score of the UPGMA tree is at most a constant times n times the best possible score, for n species. It is: the factor is never more than n/2, however ties are broken. Their own example shows that it can be as large as n/4, so the best factor lies between the two. The argument is short. Complete Lean proof of the bound n/2, for all rooted trees and all distances that are not negative. <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/neme-safety-radius-tends-to-zero" target="_blank" rel="noopener">Another conjecture</a> in the same paper is also proved. We found no earlier proof. The published version of the paper was not read.</span>
+                    </li>
+                    <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/king-permutations-321-baxter" target="_blank" rel="noopener">Counting king permutations</a><br>
                         <span class="text-muted">Solves two counting problems from Li and Kitaev (2026), for king permutations that avoid 321 and for Baxter king permutations. Complete Lean proof. Two earlier records state answers: Z. He (1 December 2026, since deleted by Zenodo) for both problems, and M. Turan (21 December 2026) for the first. Only the statements in the first and the abstract of the second were read, not the proofs.</span>
                     </li>
@@ -339,7 +343,7 @@
                     </li>
                     <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/neme-safety-radius-tends-to-zero" target="_blank" rel="noopener">How much error a tree-building method can stand</a><br>
-                        <span class="text-muted">Proves a conjecture of Moulton, Spillner and Wu (2018) on a way to build evolutionary trees from distances between species, called normalized equidistant minimum evolution. The safety radius of such a method says how large the errors in the distances may be, compared with the shortest branch, before it can return a wrong tree. The conjecture says that for this method it shrinks to zero as the number of species grows. It does, at least as fast as about 8/n for n species. The result is modest: Pardi, Guillemot and Gascuel (2010) had shown the same for a related method for trees without a root. Complete Lean proof that it shrinks to zero. The exact rate is open. We found no earlier proof. The published version of the paper was not read.</span>
+                        <span class="text-muted">Proves a conjecture of Moulton, Spillner and Wu (2018) on a way to build evolutionary trees from distances between species, called normalized equidistant minimum evolution. The safety radius of such a method says how large the errors in the distances may be, compared with the shortest branch, before it can return a wrong tree. The conjecture says that for this method it shrinks to zero as the number of species grows. It does, at least as fast as about 8/n for n species. The result is modest: Pardi, Guillemot and Gascuel (2010) had shown the same for a related method for trees without a root. Complete Lean proof that it shrinks to zero. The exact rate is open. <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/upgma-neme-linear-approximation" target="_blank" rel="noopener">Another conjecture</a> in the same paper is also proved. We found no earlier proof. The published version of the paper was not read.</span>
                     </li>
                     <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/rogue-taxa-robinson-foulds" target="_blank" rel="noopener">Tied ways to add a species to an evolutionary tree</a><br>
@@ -364,7 +368,7 @@
                 </ol>
 
                 <p class="mt-4 mb-2"><b>Solved, Lean incomplete</b></p>
-                <ol class="pl-4 essays" start="77">
+                <ol class="pl-4 essays" start="78">
                     <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/type-b-indivisible-noncrossing" target="_blank" rel="noopener">Type B noncrossing partitions</a><br>
                         <span class="text-muted">Proves two conjectures of Mühle, Nadeau and Williams (2020) that count k-indivisible noncrossing partitions of type B. The counts are proved in Lean, assuming one published theorem of Krattenthaler and Müller. The rest is proved by hand. An earlier GitHub write-up (MathNotSlop, 23 December 2026) states proofs of both conjectures. Its proof was not read.</span>
@@ -376,7 +380,7 @@
                 </ol>
 
                 <p class="mt-4 mb-2"><b>Partial solves</b></p>
-                <ol class="pl-4 essays" start="79">
+                <ol class="pl-4 essays" start="80">
                     <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/crossfit-lrt-split-counterexample" target="_blank" rel="noopener">The 50/50 split in cross-fit likelihood ratio tests</a><br>
                         <span class="text-muted">Disproves a conjecture of Dunn, Ramdas, Balakrishnan and Wasserman (2023): at very small significance levels, an uneven split gives smaller confidence sets on average. Complete Lean proof. Moderate levels are still open. An earlier preprint (DannyExperiments, 26 November 2026) also states a disproof at very small significance levels. Only its abstract was read.</span>
