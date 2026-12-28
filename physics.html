@@ -66,6 +66,14 @@
                         <span class="text-muted">Proves a conjecture of Godrèche and Bray (2009) on directed Ising models, models of a magnet in which each spin feels only one from each pair of opposite neighbours. When every site has 8 or more neighbours, no flip rates of any form, other than zero, keep the usual equilibrium distribution (the Gibbs measure) stationary. The result here is sharper: an exact list of the cases where such rates exist, with none in three or more dimensions. Complete Lean proof. It covers periodic lattices with period at least 5, nonzero coupling and the same rates at every site. Rates that differ from site to site are still open. The honeycomb lattice is not covered by this theorem; Godrèche treated it in 2013. This is a theorem about a model, not about a measured system.</span>
                     </li>
                     <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/minimal-kinematics-amplitude-formula" target="_blank" rel="noopener">A formula for scattering amplitudes</a><br>
+                        <span class="text-muted">Proves a formula that Cachazo and Early conjectured in 2020 and had checked for up to 10 particles. It gives the exact value of generalized scattering amplitudes, functions modelled on those that describe particle collisions, at a special family of inputs called minimal kinematics. It holds for any number of particles and for every k, the number that labels the generalization. Complete Lean proof. That the underlying equations have only one solution is Cachazo and Early's own result, proved here in a different way. For k of 3 or more, the amplitude can also be written as a sum over generalized Feynman diagrams, and that the two agree is not covered. A further result, also with a complete Lean proof, is <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/minimal-kinematics-planar-basis" target="_blank" rel="noopener">Conjecture 9.1 of the same paper</a>, on the values of the planar basis at these inputs. We found no earlier proof of either. These are mathematical statements from physics, not predictions about nature.</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/web-mixing-column-sum-rule" target="_blank" rel="noopener">A sum rule for webs of soft gluons</a><br>
+                        <span class="text-muted">Proves a conjecture of Gardi, Smillie and White (2011) on webs, groups of Feynman diagrams that appear together when particles exchange low-energy gluons. A table of numbers, the web mixing matrix, says how the diagrams in a web combine. The rule says that a certain weighted sum down each column is zero, which expresses the cancellation of the leading divergences. It holds for every web with two or more connected pieces. Complete Lean proof, starting from the known counting formula for the matrix, which is not derived from quantum field theory here. Dukes, Gardi, McAslan, Scott and White had proved some families of webs in 2013. We found no earlier proof of the general rule.</span>
+                    </li>
+                    <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/temporal-tsirelson-bound" target="_blank" rel="noopener">Quantum correlations across time</a><br>
                         <span class="text-muted">Settles two conjectures of Le, Pollock, Paterek, Paternostro and Modi (2017) on how strongly measurements at different times can be correlated when the evolution between them does not depend on what was measured. The quantum limit of 2√2 is proved, in every finite dimension. The classical limit of 2 is false: an explicit qubit example reaches about 2.08, above the maximum of 2 that the paper found numerically. Complete Lean proof. The exact maximum in the second case is still open.</span>
                     </li>
@@ -104,7 +112,7 @@
                 </ol>
 
                 <p class="mt-4 mb-2"><b>Solved, Lean incomplete</b></p>
-                <ol class="pl-4 essays" start="12">
+                <ol class="pl-4 essays" start="14">
                     <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/ginibre-product-overlap" target="_blank" rel="noopener">Eigenvectors of a product of random matrices</a><br>
                         <span class="text-muted">Proves a conjecture of Burda, Spisak and Vivo (2017): an exact formula for how far, on average, the eigenvectors of a product of random matrices are from being perpendicular. It holds for every matrix size and any number of matrices. Such products are used to model waves passing through many random layers. Lean checks the average in the triangular form that the paper starts from. The reduction to that form is a known theorem and is done by hand. This is a result about a standard model, not a prediction for a particular system.</span>
@@ -116,7 +124,7 @@
                 </ol>
 
                 <p class="mt-4 mb-2"><b>Partial solves</b></p>
-                <ol class="pl-4 essays" start="14">
+                <ol class="pl-4 essays" start="16">
                     <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/ppt-metrology-bound" target="_blank" rel="noopener">Bound entanglement in precision measurement</a><br>
                         <span class="text-muted">On a conjecture of Pál, Tóth, Bene and Vértesi (2021) about how much a weak form of entanglement, called bound entanglement, can improve precision measurements. The conjectured maximum is proved for states with a certain parity symmetry. For all the others, a limit within 3.5% of it is proved. Complete Lean proof of these limits. The exact maximum for the other states is still open.</span>
