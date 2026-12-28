@@ -86,6 +86,10 @@
                         <span class="text-muted">Answers a question of Akemann, Shell and Weaver (2001) with a no. Take a closed, bounded set in a Hilbert space that is strictly convex, so that its boundary contains no straight segments, and map it linearly to n-dimensional space. They asked whether this map must be open on the set, meaning that nearby points of the image can always be reached from nearby points of the set. In finite dimensions they had proved that it is. In infinite dimensions it can fail for every n of 2 or more: one explicit set is a counterexample for all of them. On that set there is not even a continuous way to choose a point above each image. For n&nbsp;=&nbsp;1 the answer is yes, by a short argument. Complete Lean proof. We found no earlier answer, though two later works on the subject could not be read in full.</span>
                     </li>
                     <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/exel-commutator-norm-local-minimum" target="_blank" rel="noopener">Exel's conjecture on nearly commuting matrices</a><br>
+                        <span class="text-muted">Disproves a conjecture of Exel (1992) on when a pair of unitary matrices u and v is a local minimum of the size of uv&nbsp;−&nbsp;vu, meaning that no small change brings the two closer to commuting. Exel had found a necessary condition and conjectured that it is also sufficient. The simplest test case in the paper, for which computer simulations had supported the conjecture, is a well-known pair of 3×3 matrices, due to Voiculescu, with one more row and column that commute. It meets the condition but is not a local minimum. Complete Lean proof of this counterexample. A further result, proved by hand: the same happens in every larger size, and for a wider class of pairs. We found no earlier answer.</span>
+                    </li>
+                    <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/iga-stiffness-smallest-eigenvalues" target="_blank" rel="noopener">Eigenvalues of B-spline stiffness matrices</a><br>
                         <span class="text-muted">Proves a conjecture of Garoni, Manni, Pelosi, Serra-Capizzano and Speleers (2014): for every spline degree, the smallest eigenvalues, once rescaled, approach the exact values j²π² as the grid gets finer. Complete Lean proof. A sharper result on how fast they do so is proved by hand. Some later books and papers could not be read, so an earlier proof is possible.</span>
                     </li>
@@ -192,6 +196,10 @@
                     <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/flag-eulerian-wreath-quotient" target="_blank" rel="noopener">Flag Eulerian polynomials</a><br>
                         <span class="text-muted">Proves a conjecture of Hedmark, Hettle and Olsen (2016) that these polynomials are unimodal, through an explicit product formula that also answers a question from the same paper. Complete Lean proof.</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/toeplitz-minimax-courtney-sarason" target="_blank" rel="noopener">Large functions behind small Toeplitz matrices</a><br>
+                        <span class="text-muted">Answers a question of Courtney and Sarason (2012) with a yes. The entries of a Toeplitz matrix are constant along each diagonal, and they can be read as the first few Fourier coefficients of a function. The question is how large, relative to the matrix, the smallest such function may have to be, for self-adjoint matrices of size N&nbsp;+&nbsp;1. They asked whether the worst ratio is above π/2 for every N of 2 or more, and had proved it for N from 2 to 7 and for all multiples of these. Complete Lean proof. Their second question, whether the ratio always grows with N, is still open. We found no earlier answer.</span>
                     </li>
                     <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/fayers-core-polynomial-divisibility" target="_blank" rel="noopener">Fayers' divisibility conjecture for cores</a><br>
@@ -316,7 +324,7 @@
                 </ol>
 
                 <p class="mt-4 mb-2"><b>Solved, Lean incomplete</b></p>
-                <ol class="pl-4 essays" start="65">
+                <ol class="pl-4 essays" start="67">
                     <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/type-b-indivisible-noncrossing" target="_blank" rel="noopener">Type B noncrossing partitions</a><br>
                         <span class="text-muted">Proves two conjectures of Mühle, Nadeau and Williams (2020) that count k-indivisible noncrossing partitions of type B. The counts are proved in Lean, assuming one published theorem of Krattenthaler and Müller. The rest is proved by hand. An earlier GitHub write-up (MathNotSlop, 23 December 2026) states proofs of both conjectures. Its proof was not read.</span>
@@ -328,7 +336,7 @@
                 </ol>
 
                 <p class="mt-4 mb-2"><b>Partial solves</b></p>
-                <ol class="pl-4 essays" start="67">
+                <ol class="pl-4 essays" start="69">
                     <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/crossfit-lrt-split-counterexample" target="_blank" rel="noopener">The 50/50 split in cross-fit likelihood ratio tests</a><br>
                         <span class="text-muted">Disproves a conjecture of Dunn, Ramdas, Balakrishnan and Wasserman (2023): at very small significance levels, an uneven split gives smaller confidence sets on average. Complete Lean proof. Moderate levels are still open. An earlier preprint (DannyExperiments, 26 November 2026) also states a disproof at very small significance levels. Only its abstract was read.</span>
