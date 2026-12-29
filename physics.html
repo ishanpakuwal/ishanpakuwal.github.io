@@ -94,6 +94,10 @@
                         <span class="text-muted">Proves a conjecture of Gardi, Smillie and White (2011) on webs, groups of Feynman diagrams that appear together when particles exchange low-energy gluons. A table of numbers, the web mixing matrix, says how the diagrams in a web combine. The rule says that a certain weighted sum down each column is zero, which expresses the cancellation of the leading divergences. It holds for every web with two or more connected pieces. Complete Lean proof, starting from the known counting formula for the matrix, which is not derived from quantum field theory here. Dukes, Gardi, McAslan, Scott and White had proved some families of webs in 2013. We found no earlier proof of the general rule.</span>
                     </li>
                     <li>
+                        <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/inverse-klt-tadpole-contact-terms" target="_blank" rel="noopener">Tadpole terms in a string theory formula</a><br>
+                        <span class="text-muted">Proves a formula that Bartsch, Kampf, Novotný and Trnka (2026) found by fitting computer results up to 22 loops. They extended to all loop orders the inverse KLT kernel, a building block that links the scattering of open and closed strings. The extension produces extra terms, called contact terms, fixed by a recursion that adds loops or particles step by step. The conjectured formula gives the terms with a single outer leg, called tadpoles, through the Catalan numbers, a classic sequence from counting problems. It holds at every loop order. Complete Lean proof, starting from the authors' recursion, which is not derived from string theory here. A second conjecture in the paper, on the terms with any number of legs, is not settled: a further result, by hand, proves its general form but not that certain coefficients are whole numbers. We found no earlier proof.</span>
+                    </li>
+                    <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/temporal-tsirelson-bound" target="_blank" rel="noopener">Quantum correlations across time</a><br>
                         <span class="text-muted">Settles two conjectures of Le, Pollock, Paterek, Paternostro and Modi (2017) on how strongly measurements at different times can be correlated when the evolution between them does not depend on what was measured. The quantum limit of 2√2 is proved, in every finite dimension. The classical limit of 2 is false: an explicit qubit example reaches about 2.08, above the maximum of 2 that the paper found numerically. Complete Lean proof. The exact maximum in the second case is still open.</span>
                     </li>
@@ -140,7 +144,7 @@
                 </ol>
 
                 <p class="mt-4 mb-2"><b>Solved, Lean incomplete</b></p>
-                <ol class="pl-4 essays" start="21">
+                <ol class="pl-4 essays" start="22">
                     <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/hall-lucha-boson-lower-bound-fails" target="_blank" rel="noopener">A limit on the energy of bound particles</a><br>
                         <span class="text-muted">Disproves a lower bound on energy that Hall and Lucha proposed in 2007. It concerns N identical particles of the kind called bosons, moving at speeds where relativity matters and attracting each other in pairs. The bound says that their lowest possible energy is never below that of a simpler problem with one particle. The authors gave proofs for three particles, for four particles without mass, and, in a preprint, for any number without mass. Later papers have used the bound. As a general statement it fails for every number of particles from three up and for every mass, because there is an attractive force for which the true energy is lower. That force grows extremely fast with distance and is not a realistic one. For the realistic forces in the papers, such as a linear one, the bound is now unproved, not disproved. Lean checks the counterexample, with the energy of motion written in an equivalent form. That the two forms agree is a standard fact, done by hand, and so is reading the lowest energy off the result. We found no earlier correction. This is about a mathematical model, not a measurement.</span>
@@ -160,7 +164,7 @@
                 </ol>
 
                 <p class="mt-4 mb-2"><b>Partial solves</b></p>
-                <ol class="pl-4 essays" start="25">
+                <ol class="pl-4 essays" start="26">
                     <li>
                         <a href="https://github.com/ishanpakuwal/open-math-proofs/tree/main/ppt-metrology-bound" target="_blank" rel="noopener">Bound entanglement in precision measurement</a><br>
                         <span class="text-muted">On a conjecture of Pál, Tóth, Bene and Vértesi (2021) about how much a weak form of entanglement, called bound entanglement, can improve precision measurements. The conjectured maximum is proved for states with a certain parity symmetry. For all the others, a limit within 3.5% of it is proved. Complete Lean proof of these limits. The exact maximum for the other states is still open.</span>
