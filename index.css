@@ -71,3 +71,23 @@ main img {
   margin-bottom: 0.9rem;
   line-height: 1.45;
 }
+
+/* Projects page: game screenshots, wide first and last, pairs between */
+.shots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  margin: 0.6rem 0 0.4rem;
+}
+
+.shots a:first-child,
+.shots a:last-child {
+  grid-column: 1 / -1;
+}
+
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
