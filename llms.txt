@@ -48,4 +48,5 @@ Ishan builds and operates production background-execution infrastructure for Dyn
 - [CS](https://ishanpakuwal.com/computer-science.html): AI-assisted work on open problems in computer science, with write-ups and Lean files on [GitHub](https://github.com/ishanpakuwal/open-math-proofs)
 - [Coursework](https://ishanpakuwal.com/courses.html): MIT and Stanford courses
 - [Books](https://ishanpakuwal.com/books.html): Reading list by year
+- [Infinite Corridor](https://mit-campus-game.vercel.app): Open-world 3D browser game set on the MIT campus (fan-made, not affiliated with MIT)
 - [Art](https://ishanpakuwal.com/art.html): Interactive pieces, including a 3D rose
