@@ -1,0 +1,32 @@
+/* The Time Machine: a picture of the console, with the live parts laid over it by timemachine.js */
+:root { --vh: 100vh; } @supports (height: 100dvh) { :root { --vh: 100dvh; } }
+*, ::before, ::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: #3a1c0e; }
+button { font: inherit; color: inherit; padding: 0; border: 0; background: none; cursor: pointer; }
+button, a, #dial { -webkit-tap-highlight-color: transparent; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#room { background: url(walnut.jpg) 50% 50%/130%; position: fixed; inset: 0; height: var(--vh); overflow: hidden; overflow: clip; }
+#stage { position: absolute; font-family: "Avenir Next", Futura, "Trebuchet MS", sans-serif; transform-origin: 0 0; }
+#stage > :not(picture) { position: absolute; } .console { display: block; width: 100%; height: 100%; -webkit-mask: linear-gradient(90deg, #0000, #000 4% 96%, #0000); mask: linear-gradient(90deg, #0000, #000 4% 96%, #0000); }
+#stage.leaving { transition: transform .95s cubic-bezier(.6,0,.9,.6); } #flash { position: absolute; inset: 0; background: #fff8e6; opacity: 0; pointer-events: none; } .leaving + #flash { opacity: 1; transition: opacity .3s .68s; }
+
+#window { overflow: hidden; border-radius: calc(var(--u) * .045); background: #07080a; }
+#window > * { position: absolute; inset: 0; width: 100%; height: 100%; } #window img { object-fit: cover; opacity: 0; transition: opacity .3s; } #window img.on { opacity: 1; } #window [data-era=today] { object-position: 50% 0; }
+.shine { background: linear-gradient(115deg, #ffffff30, #fff0 28%), radial-gradient(80% 80% at 50% 50%, #0000 70%, #000a); box-shadow: inset 0 0 calc(var(--u) * .03) #000; border-radius: inherit; }
+#count { display: flex; gap: calc(var(--u) * .009); padding: calc(var(--u) * .011) calc(var(--u) * .012); }
+#count div { flex: 1; overflow: hidden; border-radius: 6%; position: relative; background: #f4ead2; }
+#count div::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#000d, #0000 34% 66%, #000d), linear-gradient(#0000 49.4%, #0005 49.4% 50.6%, #0000 50.6%); }
+#count ol { list-style: none; margin: 0; padding: 0; height: 100%; will-change: transform; } #count li { height: 100%; display: grid; place-items: center; font: 700 calc(var(--u) * var(--digit)) / 1 "Avenir Next Condensed", "Arial Narrow", Futura, sans-serif; color: #1b1510; }
+#dial { border-radius: 50%; cursor: grab; touch-action: none; } #dial:active { cursor: grabbing; } #dial::before { content: ""; position: absolute; inset: -26%; border-radius: 50%; }
+#dial i { position: absolute; left: 47.2%; top: 5%; width: 5.6%; height: 36%; border-radius: 99px; background: linear-gradient(90deg, #7d1206, #f0401c 60%, #b3230c); box-shadow: 0 0 0 1px #0005, 0 1px 1px #fff9; transform-origin: 50% 125%; }
+#dial:focus-visible, #go:focus-visible, .stop:focus-visible { outline: 3px solid #0a49c9; outline-offset: 3px; border-radius: 12px; } #dial:focus-visible { border-radius: 50%; outline-offset: calc(var(--u) * .03); }
+.stop { translate: -50% -50%; min-height: 44px; padding: 4px 5px; text-align: center; white-space: nowrap; color: #26221e; font-size: calc(var(--u) * var(--small)); line-height: 1.2; text-shadow: 0 1px 0 #fff8; }
+.stop b { display: block; font-size: 1.55em; line-height: 1.05; } .stop.on b { color: #a51f08; }
+#go { display: grid; place-items: center; text-decoration: none; color: #2c0c00; font-weight: 800; letter-spacing: .03em; font-size: calc(var(--u) * var(--gosize)); text-shadow: 0 1px 0 #ffc39a; border-radius: calc(var(--u) * .03); } #go::before { content: ""; position: absolute; inset: -6% -2%; }
+#go:active { background: #6b200055; }
+.travelling #go { opacity: .45; } body:not(.travelling) #go::after { content: ""; position: absolute; inset: 2%; border-radius: inherit; box-shadow: inset 0 0 calc(var(--u) * .03) #ffe0a8; animation: lit 2s ease-in-out infinite; } @keyframes lit { 50% { opacity: 0; } }
+#words { display: flex; flex-direction: column; justify-content: center; text-align: center; color: #1d0e00; font-family: "Times New Roman", Times, serif; text-shadow: 0 1px 0 #f3d48c88; }
+#words blockquote { margin: 0; font-weight: 700; font-size: calc(var(--u) * var(--quote) * var(--fit, 1)); line-height: 1.24; text-wrap: balance; } #words p { margin: .6em 0 0; font-size: calc(var(--u) * var(--note) * var(--fit, 1)); line-height: 1.32; text-wrap: balance; }
+#stage.tall { --digit: .105; --small: .034; --gosize: .047; --quote: .0425; --note: .0365; } #stage.tall #words { padding: 0 5.5%; }
+#stage.wide { --digit: .095; --small: .0195; --gosize: .028; --quote: .0245; --note: .0205; } #stage.wide #words { padding: 0 3.2%; } .wide #words p { margin-top: .45em; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

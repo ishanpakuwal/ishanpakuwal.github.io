@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Machine | Ishan Pakuwal</title>
+<meta name="description" content="Until we invent time machines, perhaps we could do the next best thing and time travel in little ways we already can. Ishan Pakuwal's website in 1984, 1997 and today.">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="stylesheet" href="./timemachine/timemachine.css">
+</head>
+<body>
+<main id="room">
+  <h1 class="sr">Time Machine</h1>
+  <div id="stage">
+    <picture><source media="(max-aspect-ratio: 4/5)" srcset="./timemachine/console-tall.jpg"><img class="console" src="./timemachine/console-wide.jpg" alt=""></picture>
+    <button id="window" type="button" tabindex="-1" aria-hidden="true">
+      <canvas></canvas><img data-era="1984" src="./timemachine/1984.jpg" alt=""><img data-era="1997" src="./timemachine/1997.jpg" alt=""><img data-era="today" src="./timemachine/today.jpg" alt=""><span class="shine"></span>
+    </button>
+    <div id="count" role="status" aria-live="polite"><span class="sr"></span></div>
+    <div id="dial" role="slider" tabindex="0" aria-label="Year" aria-valuemin="0" aria-valuemax="2" aria-valuenow="2"><i></i></div>
+    <button class="stop" type="button" data-stop="0"><b>1984</b>Floppy Disks</button>
+    <button class="stop" type="button" data-stop="1"><b>1997</b>Dial-up internet</button>
+    <button class="stop" type="button" data-stop="2"><b>Today</b>Modern site</button>
+    <a id="go" href="./index.html">Travel</a>
+    <div id="words"><blockquote>Until we invent time machines, perhaps we could do the next best thing and time travel in little ways we already can</blockquote>
+      <p>The past is as real as our memories. While we're cautiously headed towards the future, revisiting some warm old memories is sometimes all the boost we need to keep doing our best.</p></div>
+  </div>
+  <div id="flash" aria-hidden="true"></div>
+  <noscript><style>.stop,#dial{display:none}</style><p style="position:relative;background:#fff;padding:12px;margin:0;font:17px sans-serif">Until we invent time machines, perhaps we could do the next best thing and time travel in little ways we already can. The machine needs JavaScript. <a href="./index.html">Back to today</a></p></noscript>
+</main>
+<script src="./timemachine/timemachine.js"></script>
+</body>
+</html>
