@@ -67,8 +67,14 @@ function travel(n) {
     if (me !== trip) return; const k = T ? Math.min(1, Math.max(0, t - t0) / T) : 1, e = slip ? k ** 1.7 : k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2; year = between(from, to, e); show(year); turnTo(a0 + (a1 - a0) * Math.min(1, e * (slip ? 1 : 1.15)) + (slip ? Math.sin(t * .09) * 2.2 * k : 0));
     if (slip) { if (t - t0 > next) { next = t - t0 + 230 - 205 * k; click(1100 + k * 1500, .1 + k * .12); } want = -.7 - k * 2; } else if (Math.round(year) !== tick) { tick = Math.round(year); click(); }
     if (k > .8 && !slip) want = DRIFT; if (k < 1) return requestAnimationFrame(step); year = to; show(year); turnTo(a1); settle(); document.body.classList.remove('travelling', 'slipping'); if (slip) { clunk(); document.body.classList.add('locked'); setTimeout(() => document.body.classList.remove('locked'), 500); setTimeout(() => { if (me === trip) { say('67 million BC locked'); speak('locked', .5); } }, still ? 2900 : 0); } else click(700, .25);
+    if (n === DEEP) setTimeout(() => pressItself(me), (slip ? ac && ac.state === 'running' ? 3400 : 2000 : 800) + (slip && still ? 2900 : 0));
   };
   step(t0);
+}
+// From NO there is no asking: once the machine has had its say, the button goes down on its own. Turning the dial first calls it off
+function pressItself(me) {
+  if (me !== trip || leaving || grab) return; const go = $('#go'); go.classList.add('pressed'); click(260, .5);
+  setTimeout(() => { go.classList.remove('pressed'); if (me === trip && !grab) leave(); }, 420);
 }
 stops.forEach((b, i) => b.onclick = () => { audio(); travel(i); });
 dial.onkeydown = e => { const up = at === DEEP ? 0 : Math.min(2, at + 1), down = at === DEEP || at === 0 ? DEEP : at - 1, n = { ArrowRight: up, ArrowUp: up, ArrowLeft: down, ArrowDown: down, Home: 0, End: 2 }[e.key]; if (n === undefined) return; e.preventDefault(); audio(); if (n !== at) travel(n); };
@@ -120,7 +126,7 @@ function leave() {
   setTimeout(() => { stage.classList.add('leaving'); stage.style.transform = `translate(${box.W / 2 - box.x - cx * s}px, ${box.H / 2 - box.y - cy * s}px) scale(${s})`; }, 1250);
   setTimeout(() => location.href = href, 2230);
 }
-addEventListener('pageshow', e => { if (!e.persisted) return; leaving = false; want = DRIFT; reveal(false); document.body.classList.remove('travelling'); stage.classList.remove('leaving'); stage.style.transform = ''; });
+addEventListener('pageshow', e => { if (!e.persisted) return; leaving = false; want = DRIFT; reveal(false); document.body.classList.remove('travelling'); stage.classList.remove('leaving'); stage.style.transform = ''; if (at === DEEP) travel(0); });
 
 layout(); show(year); turnTo(60); set(2); settle(); tunnel(performance.now());
 setTimeout(() => { if (!trip && !leaving) travel(0); }, still ? 0 : 900);
