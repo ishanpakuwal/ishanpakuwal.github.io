@@ -22,7 +22,7 @@ main img {
   font-weight: 600;
 }
 
-/* Link to classic mode (classic.html) at the end of the menu */
+/* Link to the Time Machine (timemachine.html), with a small clock on phones */
 .classic-link {
   white-space: nowrap;
 }
@@ -32,12 +32,16 @@ main img {
 }
 
 @media (min-width: 768px) {
-  .site-nav .classic-link {
-    margin-top: 0.9rem;
-  }
-
   .classic-link svg {
     display: none;
+  }
+}
+
+/* The menu column never gets narrower than its longest link */
+@media (min-width: 1200px) {
+  .site-nav {
+    flex-basis: max(8.333333%, 8.4rem);
+    max-width: max(8.333333%, 8.4rem);
   }
 }
 
