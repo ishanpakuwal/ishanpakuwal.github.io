@@ -72,7 +72,7 @@ main img {
   line-height: 1.45;
 }
 
-/* Projects page: game screenshots, one wide then pairs */
+/* Projects page: game screenshots, wide first and last, pairs between */
 .shots {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -80,7 +80,8 @@ main img {
   margin: 0.6rem 0 0.4rem;
 }
 
-.shots a:first-child {
+.shots a:first-child,
+.shots a:last-child {
   grid-column: 1 / -1;
 }
 
