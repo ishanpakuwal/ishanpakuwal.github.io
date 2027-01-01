@@ -25,7 +25,7 @@ button, a, #dial { -webkit-tap-highlight-color: transparent; }
 #dial:focus-visible, #go:focus-visible, .stop:focus-visible { outline: 3px solid #0a49c9; outline-offset: 3px; border-radius: 12px; } #dial:focus-visible { border-radius: 50%; outline-offset: calc(var(--u) * .03); }
 .stop { translate: -50% -50%; min-height: 44px; padding: 4px 5px; text-align: center; white-space: nowrap; color: #26221e; font-size: calc(var(--u) * var(--small)); line-height: 1.2; text-shadow: 0 1px 0 #fff8; }
 .stop b { display: block; font-size: 1.55em; line-height: 1.05; } .stop.on b { color: #a51f08; }
-.stop.no { padding: 0 12px; } .stop.no b { color: #b01a06; font-size: 1.2em; font-weight: 800; letter-spacing: .06em; }
+.stop.no { padding: 0 12px; } .stop.no b { font-size: 1.3em; letter-spacing: .04em; }
 #go { display: grid; place-items: center; text-decoration: none; color: #2c0c00; font-weight: 800; letter-spacing: .03em; font-size: calc(var(--u) * var(--gosize)); text-shadow: 0 1px 0 #ffc39a; border-radius: calc(var(--u) * .03); } #go::before { content: ""; position: absolute; inset: -6% -2%; }
 #go:active, #go.pressed { background: #6b200055; } #go.pressed { background: #6b200070; box-shadow: inset 0 calc(var(--u) * .012) calc(var(--u) * .02) #4a1400cc; padding-top: calc(var(--u) * .008); } body #go.pressed::after { content: none; }
 .travelling #go { opacity: .45; } body:not(.travelling) #go::after { content: ""; position: absolute; inset: 2%; border-radius: inherit; box-shadow: inset 0 0 calc(var(--u) * .03) #ffe0a8; animation: lit 2s ease-in-out infinite; } @keyframes lit { 50% { opacity: 0; } }

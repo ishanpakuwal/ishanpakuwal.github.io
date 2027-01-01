@@ -88,6 +88,7 @@ async function run() {
   const draw = () => gl.render(scene, cam);
   // If this device can't keep up, draw fewer pixels rather than fewer frames
   let slow = 0, n = 0, prev = 0; const pace = ms => { if (ms > 200) return; slow += ms; if (++n < 45) return; const a = slow / n; slow = n = 0; if (a > 21 && ratio > .85) { ratio = Math.max(.85, ratio * .82); size(); } };
+  if (window.timeMachineAudio) S.start(); later(1.5, () => S.moan(.13, .3)); later(5, () => S.call(.08, .5)); later(9, () => S.moan(.11, -.4));
   tick(.016); gl.compile(scene, cam); draw(); requestAnimationFrame(() => body.classList.add('here')); const test = location.hash === '#test';
   if (test) window.valley = { tick, draw, look, rex, all, scene, cam, gl, get act() { return act; }, set now(v) { now = v; }, get now() { return now; }, run(s, dt = .033) { for (let t = 0; t < s; t += dt) tick(dt); } };
   else gl.setAnimationLoop(t => { const ms = t - prev; prev = t; tick(Math.min(.05, Math.max(.001, ms / 1000))); draw(); if (now > 2) pace(ms); });
