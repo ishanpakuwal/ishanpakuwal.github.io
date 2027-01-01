@@ -5,10 +5,10 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const NOW = new Date().getFullYear(), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const STOPS = [{ era: '1984', year: 1984, href: './classic.html', say: 'Travel to 1984' }, { era: '1997', year: 1997, href: './nineties.html', say: 'Travel to 1997' }, { era: 'today', year: NOW, href: './index.html', say: 'Back to today' }];
 // One more stop, which the dial only warns about: keep turning past 1984
-const DEEP = 3, FAR = -67e6; STOPS[DEEP] = { era: '67m', year: FAR, href: './cretaceous.html', say: 'Travel to 67M BC' };
-const angleOf = n => n === DEEP ? -102 : (n - 1) * 60;
+const DEEP = 3, FAR = -67e6; STOPS[DEEP] = { era: '67m', year: FAR, href: './cretaceous.html', say: 'Travel to ?????? BC' };
+const angleOf = n => n === DEEP ? -100 : (n - 1) * 60;
 // Where each part sits in the picture, as fractions of it (written by the script that rendered the console)
-const SHOTS = { tall: {"w": 1170, "h": 2340, "view": [0.09799, 0.12199, 0.90201, 0.33807], "count": [0.2594, 0.3666, 0.7406, 0.42926], "knob": [0.4127, 0.52084, 0.5873, 0.60814], "grip": [0.38658, 0.50348, 0.61342, 0.6169], "go": [0.24747, 0.64015, 0.75253, 0.69066], "quote": [0.08448, 0.7031, 0.91552, 0.89834], "plate": [0.05, 0.08, 0.95, 0.92], "stops": [[0.185, 0.532], [0.5, 0.4625], [0.815, 0.532], [0.326, 0.5835]]}, wide: {"w": 2640, "h": 1320, "view": [0.18479, 0.12334, 0.5868, 0.72636], "count": [0.63215, 0.18911, 0.80531, 0.29392], "knob": [0.6926, 0.47097, 0.75496, 0.59569], "grip": [0.68044, 0.44557, 0.76145, 0.6076], "go": [0.63774, 0.67264, 0.80303, 0.75069], "quote": [0.19735, 0.78735, 0.80265, 0.91478], "plate": [0.16364, 0.06364, 0.83636, 0.93636], "stops": [[0.6385, 0.5], [0.7182, 0.3482], [0.7982, 0.5], [0.6645, 0.5625]]} };
+const SHOTS = { tall: {"w": 1170, "h": 2340, "view": [0.09799, 0.12199, 0.90201, 0.33807], "count": [0.2594, 0.3666, 0.7406, 0.42926], "knob": [0.4127, 0.52084, 0.5873, 0.60814], "grip": [0.38658, 0.50348, 0.61342, 0.6169], "go": [0.24747, 0.64015, 0.75253, 0.69066], "quote": [0.08448, 0.7031, 0.91552, 0.89834], "plate": [0.05, 0.08, 0.95, 0.92], "stops": [[0.185, 0.532], [0.5, 0.4625], [0.815, 0.532], [0.308, 0.573]], "marks": [0.5, 0.556, 0.1119]}, wide: {"w": 2640, "h": 1320, "view": [0.18479, 0.12334, 0.5868, 0.72636], "count": [0.63215, 0.18911, 0.80531, 0.29392], "knob": [0.6926, 0.47097, 0.75496, 0.59569], "grip": [0.68044, 0.44557, 0.76145, 0.6076], "go": [0.63774, 0.67264, 0.80303, 0.75069], "quote": [0.19735, 0.78735, 0.80265, 0.91478], "plate": [0.16364, 0.06364, 0.83636, 0.93636], "stops": [[0.6385, 0.5], [0.7182, 0.3482], [0.7982, 0.5], [0.6535, 0.548]], "marks": [0.7181, 0.5196, 0.0399]} };
 const room = $('#room'), stage = $('#stage'), dial = $('#dial'), hand = $('#dial i'), stops = $$('.stop'), count = $('#count'), cv = $('#window canvas'), g = cv.getContext('2d');
 count.insertAdjacentHTML('beforeend', `<div aria-hidden="true"><ol>${[...'01234567890'].map(n => `<li>${n}</li>`).join('')}</ol></div>`.repeat(4)); const reels = $$('#count ol');
 
@@ -23,7 +23,8 @@ function layout() {
   Object.assign(stage.style, { left: box.x + 'px', top: box.y + 'px', width: w + 'px', height: h + 'px' }); stage.style.setProperty('--u', (tall ? w : w / 2.2) + 'px');
   const put = (el, r) => Object.assign(el.style, { left: r[0] * w + 'px', top: r[1] * h + 'px', width: (r[2] - r[0]) * w + 'px', height: (r[3] - r[1]) * h + 'px' });
   const dpr = Math.min(2, devicePixelRatio || 1); cv.width = (S.view[2] - S.view[0]) * w * dpr; cv.height = (S.view[3] - S.view[1]) * h * dpr;
-  put($('#window'), S.view); put(count, S.count); put(dial, S.knob); put($('#go'), S.go); put($('#words'), S.quote);
+  put($('#window'), S.view); put(count, S.count); put(dial, S.knob); const [mx, my, mr] = S.marks, r = mr * 1.5; put($('#marks'), [mx - r, my - r * w / h, mx + r, my + r * w / h]); // the rest of the scale, past the painted part
+  put($('#go'), S.go); put($('#words'), S.quote);
   const words = $('#words'), space = (S.quote[3] - S.quote[1]) * h * .9; for (let f = 1.06; f > .6; f -= .03) { words.style.setProperty('--fit', f); if ([...words.children].reduce((t, c) => t + c.offsetHeight + parseFloat(getComputedStyle(c).marginTop), 0) <= space) break; } // the words always fit their plate
   stops.forEach((s, i) => { s.style.left = S.stops[i][0] * w + 'px'; s.style.top = S.stops[i][1] * h + 'px'; });
 }
@@ -57,7 +58,7 @@ function tunnel(t) {
 }
 function set(n) {
   const s = STOPS[n]; at = n; stops.forEach((b, i) => { b.classList.toggle('on', i === n); b.setAttribute('aria-pressed', i === n); });
-  dial.setAttribute('aria-valuenow', n === DEEP ? 0 : n); dial.setAttribute('aria-valuetext', n === DEEP ? '67 million BC' : s.era === 'today' ? 'Today' : s.era); if (n === DEEP) fetchAhead(); $('#go').href = s.href; $('#go').textContent = s.say;
+  dial.setAttribute('aria-valuenow', n === DEEP ? 0 : n); dial.setAttribute('aria-valuetext', n === DEEP ? 'NO' : s.era === 'today' ? 'Today' : s.era); if (n === DEEP) fetchAhead(); $('#go').href = s.href; $('#go').textContent = s.say; $('#go').classList.toggle('unsure', n === DEEP);
 }
 const settle = () => { want = DRIFT; $('#count .sr').textContent = at === DEEP ? 'NO! The knob went too far back. 67 million BC locked.' : STOPS[at].year; };
 const reveal = on => $$('#window img').forEach(i => i.classList.toggle('on', on && i.dataset.era === STOPS[at].era));
@@ -91,7 +92,7 @@ const LOG = Math.log(67e6), depth = y => y >= 0 ? .25 * (1 - y / 1984) : .25 + .
 const between = (a, b, k) => k >= 1 ? b : a < 0 || b < 0 ? yearAt(depth(a) + (depth(b) - depth(a)) * k) : a + (b - a) * k;
 // The dial gives a little past 1984, then slips out of your hand. Phones allow sound only once a finger lifts, so there it waits for that
 function deeper(a) {
-  if (grab.deep) { const k = Math.min(1, (-a - 66) / 36), n = a < -84 ? DEEP : 0; if (Math.abs(a - angle) > 1.5) click(900, .2); year = between(1984, FAR, k); want = .9; turnTo(a); show(year); say(''); if (at !== n) set(n); return; } // winding back out of it
+  if (grab.deep) { const k = Math.min(1, (-a - 66) / 34), n = a < -84 ? DEEP : 0; if (Math.abs(a - angle) > 1.5) click(900, .2); year = between(1984, FAR, k); want = .9; turnTo(a); show(year); say(''); if (at !== n) set(n); return; } // winding back out of it
   a = Math.max(-86, a); if (Math.abs(a - angle) > 1.5) click(900, .2); want = -.9; year = yearAt((-a - 66) / 300); turnTo(a + Math.sin(a * 9)); show(year); if (at !== 0) set(0); if (a < -80 && (!ac || ac.state === 'running')) { grab = null; travel(DEEP); } }
 const says = $('#says'), say = (t, loud = '') => { says.textContent = t; if (loud) says.insertAdjacentHTML('afterbegin', `<b>${loud}</b>`); says.classList.toggle('on', !!t); if (!t && voice) { voice.stop(); voice = null; } };
 // The machine's own voice, two short recordings
