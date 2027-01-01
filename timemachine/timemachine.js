@@ -32,7 +32,7 @@ addEventListener('resize', layout);
 let ac;
 const audio = () => { try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); return ac; } catch { return null; } };
 function click(f = 1900, v = .12) { if (!ac || ac.state !== 'running') return; const o = ac.createOscillator(), a = ac.createGain(), t = ac.currentTime; o.type = 'square'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f / 5, t + .025); a.gain.setValueAtTime(v, t); a.gain.exponentialRampToValueAtTime(.001, t + .03); o.connect(a).connect(ac.destination); o.start(t); o.stop(t + .04); }
-function whoosh(len, back) { if (!ac) return; const n = ac.sampleRate * len, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0), s = ac.createBufferSource(), f = ac.createBiquadFilter(), a = ac.createGain(), t = ac.currentTime; for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; s.buffer = b; f.type = 'bandpass'; f.Q.value = 1.4; f.frequency.setValueAtTime(back ? 1500 : 200, t); f.frequency.exponentialRampToValueAtTime(back ? 180 : 1700, t + len); a.gain.setValueAtTime(.001, t); a.gain.linearRampToValueAtTime(.3, t + len * .5); a.gain.linearRampToValueAtTime(.001, t + len); s.connect(f).connect(a).connect(ac.destination); s.start(); }
+function whoosh(len, back, v = .3) { if (!ac) return; const n = ac.sampleRate * len, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0), s = ac.createBufferSource(), f = ac.createBiquadFilter(), a = ac.createGain(), t = ac.currentTime; for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; s.buffer = b; f.type = 'bandpass'; f.Q.value = 1.4; f.frequency.setValueAtTime(back ? 1500 : 200, t); f.frequency.exponentialRampToValueAtTime(back ? 180 : 1700, t + len); a.gain.setValueAtTime(.001, t); a.gain.linearRampToValueAtTime(v, t + len * .5); a.gain.linearRampToValueAtTime(.001, t + len); s.connect(f).connect(a).connect(ac.destination); s.start(); }
 
 /* The year counter rolls like the one in a car. It was only built for four digits */
 $$('#count div').forEach((d, i) => { const b = document.createElement('b'); b.textContent = ['6', '7', 'M', 'BC'][i]; d.append(b); });
@@ -58,15 +58,15 @@ function set(n) {
   const s = STOPS[n]; at = n; stops.forEach((b, i) => { b.classList.toggle('on', i === n); b.setAttribute('aria-pressed', i === n); });
   dial.setAttribute('aria-valuenow', n === DEEP ? 0 : n); dial.setAttribute('aria-valuetext', n === DEEP ? '67 million BC' : s.era === 'today' ? 'Today' : s.era); if (n === DEEP) fetchAhead(); $('#go').href = s.href; $('#go').textContent = s.say;
 }
-const settle = () => { want = DRIFT; $('#count .sr').textContent = at === DEEP ? 'Oops, the knob went too far back. 67 million BC locked.' : STOPS[at].year; };
+const settle = () => { want = DRIFT; $('#count .sr').textContent = at === DEEP ? 'NO! The knob went too far back. 67 million BC locked.' : STOPS[at].year; };
 const reveal = on => $$('#window img').forEach(i => i.classList.toggle('on', on && i.dataset.era === STOPS[at].era));
 function travel(n) {
-  if (leaving) return; const me = ++trip, from = year, a0 = angle, a1 = angleOf(n), to = STOPS[n].year, back = to < from, slip = n === DEEP && from !== to, T = still ? 0 : slip ? 3000 : from === to ? 250 : 700 + Math.min(to === FAR || from === FAR ? 1700 : 900, Math.abs(to - from) * 32), t0 = performance.now(); set(n); document.body.classList.remove('slipping'); if (slip) { say('Oops, the knob went too far back'); if (T) { document.body.classList.add('slipping'); strain(T / 1000); } } else if (n !== DEEP) say('', false); let next = 0;
-  if (T > 300) { document.body.classList.add('travelling'); want = back ? -1.5 : 1.5; whoosh(T / 1000, back && !slip); } let tick = Math.round(from);
+  if (leaving) return; const me = ++trip, from = year, a0 = angle, a1 = angleOf(n), to = STOPS[n].year, back = to < from, slip = n === DEEP && from !== to, T = still ? 0 : slip ? 3000 : from === to ? 250 : 700 + Math.min(to === FAR || from === FAR ? 1700 : 900, Math.abs(to - from) * 32), t0 = performance.now(); set(n); document.body.classList.remove('slipping'); if (slip) { say('The knob went too far back', 'NO!'); speak('no', .1); if (T) { document.body.classList.add('slipping'); strain(T / 1000); } } else if (n !== DEEP) say(''); let next = 0;
+  if (T > 300) { document.body.classList.add('travelling'); want = back ? -1.5 : 1.5; whoosh(T / 1000, back && !slip, slip ? .1 : .3); } let tick = Math.round(from);
   const step = t => {
     if (me !== trip) return; const k = T ? Math.min(1, Math.max(0, t - t0) / T) : 1, e = slip ? k ** 1.7 : k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2; year = between(from, to, e); show(year); turnTo(a0 + (a1 - a0) * Math.min(1, e * (slip ? 1 : 1.15)) + (slip ? Math.sin(t * .09) * 2.2 * k : 0));
     if (slip) { if (t - t0 > next) { next = t - t0 + 230 - 205 * k; click(1100 + k * 1500, .1 + k * .12); } want = -.7 - k * 2; } else if (Math.round(year) !== tick) { tick = Math.round(year); click(); }
-    if (k > .8 && !slip) want = DRIFT; if (k < 1) return requestAnimationFrame(step); year = to; show(year); turnTo(a1); settle(); document.body.classList.remove('travelling', 'slipping'); if (slip) { clunk(); document.body.classList.add('locked'); setTimeout(() => document.body.classList.remove('locked'), 500); setTimeout(() => { if (me === trip) say('67 million BC locked'); }, still ? 2200 : 0); } else click(700, .25);
+    if (k > .8 && !slip) want = DRIFT; if (k < 1) return requestAnimationFrame(step); year = to; show(year); turnTo(a1); settle(); document.body.classList.remove('travelling', 'slipping'); if (slip) { clunk(); document.body.classList.add('locked'); setTimeout(() => document.body.classList.remove('locked'), 500); setTimeout(() => { if (me === trip) { say('67 million BC locked'); speak('locked', .5); } }, still ? 2900 : 0); } else click(700, .25);
   };
   step(t0);
 }
@@ -84,17 +84,23 @@ const LOG = Math.log(67e6), depth = y => y >= 0 ? .25 * (1 - y / 1984) : .25 + .
 const between = (a, b, k) => k >= 1 ? b : a < 0 || b < 0 ? yearAt(depth(a) + (depth(b) - depth(a)) * k) : a + (b - a) * k;
 // The dial gives a little past 1984, then slips out of your hand. Phones allow sound only once a finger lifts, so there it waits for that
 function deeper(a) {
-  if (grab.deep) { const k = Math.min(1, (-a - 66) / 62), n = a < -97 ? DEEP : 0; if (Math.abs(a - angle) > 1.5) click(900, .2); year = between(1984, FAR, k); want = .9; turnTo(a); show(year); say('', false); if (at !== n) set(n); return; } // winding back out of it
+  if (grab.deep) { const k = Math.min(1, (-a - 66) / 62), n = a < -97 ? DEEP : 0; if (Math.abs(a - angle) > 1.5) click(900, .2); year = between(1984, FAR, k); want = .9; turnTo(a); show(year); say(''); if (at !== n) set(n); return; } // winding back out of it
   a = Math.max(-92, a); if (Math.abs(a - angle) > 1.5) click(900, .2); want = -.9; year = yearAt((-a - 66) / 300); turnTo(a + Math.sin(a * 9)); show(year); if (at !== 0) set(0); if (a < -84 && (!ac || ac.state === 'running')) { grab = null; travel(DEEP); } }
-const says = $('#says'), say = (t, on = true) => { says.textContent = t; says.classList.toggle('on', on); };
+const says = $('#says'), say = (t, loud = '') => { says.textContent = t; if (loud) says.insertAdjacentHTML('afterbegin', `<b>${loud}</b>`); says.classList.toggle('on', !!t); if (!t && voice) { voice.stop(); voice = null; } };
+// The machine's own voice, two short recordings
+const lines = {}; let voice = null; for (const n of ['no', 'locked']) lines[n] = fetch(`./timemachine/${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);
+async function speak(n, wait) {
+  if (!ac) return; const t0 = ac.currentTime + wait, me = trip; let b = await lines[n]; if (b instanceof ArrayBuffer) b = await (lines[n] = ac.decodeAudioData(b).catch(() => null)); if (!b || me !== trip || ac.currentTime - t0 > .6) return;
+  if (voice) voice.stop(); voice = ac.createBufferSource(); voice.buffer = b; voice.connect(ac.destination); voice.start(Math.max(t0, ac.currentTime));
+}
 function strain(len) { // a spring being wound too tight
-  if (!ac) return; const t = ac.currentTime, f = ac.createBiquadFilter(), g = ac.createGain(), w = ac.createGain(), m = ac.createOscillator(), mg = ac.createGain(); f.type = 'lowpass'; f.Q.value = 7; f.frequency.setValueAtTime(240, t); f.frequency.exponentialRampToValueAtTime(1900, t + len); g.gain.setValueAtTime(.001, t); g.gain.linearRampToValueAtTime(.11, t + len * .9); g.gain.linearRampToValueAtTime(.001, t + len);
+  if (!ac) return; const t = ac.currentTime, f = ac.createBiquadFilter(), g = ac.createGain(), w = ac.createGain(), m = ac.createOscillator(), mg = ac.createGain(); f.type = 'lowpass'; f.Q.value = 7; f.frequency.setValueAtTime(240, t); f.frequency.exponentialRampToValueAtTime(1900, t + len); g.gain.setValueAtTime(.001, t); g.gain.linearRampToValueAtTime(.06, t + len * .9); g.gain.linearRampToValueAtTime(.001, t + len);
   m.type = 'triangle'; m.frequency.setValueAtTime(7, t); m.frequency.exponentialRampToValueAtTime(46, t + len); mg.gain.value = .5; w.gain.value = .5; m.connect(mg).connect(w.gain); m.start(t); m.stop(t + len); for (const k of [1, 1.013, 1.5]) { const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(52 * k, t); o.frequency.exponentialRampToValueAtTime(196 * k, t + len); o.connect(w); o.start(t); o.stop(t + len); } w.connect(f).connect(g).connect(ac.destination);
 }
 function clunk() { // and the bolt dropping home
   if (!ac) return; const t = ac.currentTime, hit = (at, f0, f1, v, len, type = 'sine') => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t + at); o.frequency.exponentialRampToValueAtTime(f1, t + at + len); g.gain.setValueAtTime(.001, t + at); g.gain.linearRampToValueAtTime(v, t + at + .004); g.gain.exponentialRampToValueAtTime(.001, t + at + len); o.connect(g).connect(ac.destination); o.start(t + at); o.stop(t + at + len); };
   hit(0, 130, 34, .9, .5); hit(0, 420, 300, .16, .22, 'square'); hit(0, 1370, 1340, .07, .7); hit(0, 2210, 2190, .04, .5); hit(.13, 95, 40, .45, .25); hit(.13, 880, 860, .06, .3);
-  const n = ac.sampleRate * 2.6 | 0, buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0), s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); let p = 0; for (let i = 0; i < n; i++) { const k = i / n, h = 46 + 34 * Math.sin(Math.PI * Math.min(1, k * 1.5)); p += h / ac.sampleRate; d[i] = Math.tanh(4 * ((p % 1) * 2 - 1 + (Math.random() - .5) * .9)) * (.6 + .4 * Math.sin(i / ac.sampleRate * 140)) * Math.sin(Math.PI * k); } s.buffer = buf; f.type = 'lowpass'; f.frequency.value = 340; g.gain.value = .20; s.connect(f).connect(g).connect(ac.destination); s.start(t + 1); // something very far away answers
+  const n = ac.sampleRate * 2.6 | 0, buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0), s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); let p = 0; for (let i = 0; i < n; i++) { const k = i / n, h = 46 + 34 * Math.sin(Math.PI * Math.min(1, k * 1.5)); p += h / ac.sampleRate; d[i] = Math.tanh(4 * ((p % 1) * 2 - 1 + (Math.random() - .5) * .9)) * (.6 + .4 * Math.sin(i / ac.sampleRate * 140)) * Math.sin(Math.PI * k); } s.buffer = buf; f.type = 'lowpass'; f.frequency.value = 340; g.gain.value = .20; s.connect(f).connect(g).connect(ac.destination); s.start(t + 3.4); // something very far away answers
 }
 let ahead = false;
 function fetchAhead() { // the valley is big, so start loading it as soon as someone finds it
@@ -108,7 +114,7 @@ $('#window').onclick = leave;
 function leave() {
   if (leaving) return; const stop = STOPS[at], href = stop.href; leaving = true; ++trip; year = stop.year; show(year); turnTo(angleOf(at)); settle(); audio();
   if (still) { location.href = href; return; }
-  document.body.classList.add('travelling'); say('', false); click(500, .3); whoosh(1.7, at !== 2); want = at !== 2 ? -2.2 : 2.2;
+  document.body.classList.add('travelling'); say(''); click(500, .3); whoosh(1.7, at !== 2); want = at !== 2 ? -2.2 : 2.2;
   const v = box.view, w = (v[2] - v[0]) * box.w, h = (v[3] - v[1]) * box.h, s = Math.max(box.W / w, box.H / h) * 1.15, cx = (v[0] + v[2]) / 2 * box.w, cy = (v[1] + v[3]) / 2 * box.h;
   setTimeout(() => reveal(true), 800);
   setTimeout(() => { stage.classList.add('leaving'); stage.style.transform = `translate(${box.W / 2 - box.x - cx * s}px, ${box.H / 2 - box.y - cy * s}px) scale(${s})`; }, 1250);
