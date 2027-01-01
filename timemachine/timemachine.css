@@ -13,20 +13,24 @@ button, a, #dial { -webkit-tap-highlight-color: transparent; }
 #window { overflow: hidden; border-radius: calc(var(--u) * .045); background: #07080a; }
 #window > * { position: absolute; inset: 0; width: 100%; height: 100%; } #window img { object-fit: cover; opacity: 0; transition: opacity .3s; } #window img.on { opacity: 1; } #window [data-era=today] { object-position: 50% 0; }
 .shine { background: linear-gradient(115deg, #ffffff30, #fff0 28%), radial-gradient(80% 80% at 50% 50%, #0000 70%, #000a); box-shadow: inset 0 0 calc(var(--u) * .03) #000; border-radius: inherit; }
+#window #says { display: grid; place-items: center; padding: 0 9%; text-align: center; text-wrap: balance; color: #ffd9a0; font: 700 calc(var(--u) * var(--says)) / 1.2 "Avenir Next", Futura, "Trebuchet MS", sans-serif; text-shadow: 0 0 .5em #ff7a1ecc, 0 0 .1em #000; background: radial-gradient(60% 50%, #07080ad9, #07080a00); opacity: 0; transition: opacity .15s; } #window #says.on { opacity: 1; } #says b { align-self: end; font-size: 2em; line-height: 1; color: #ff5a36; } #says:has(b) { align-content: center; gap: .15em; }
+.slipping #stage { animation: slip .09s linear infinite; } @keyframes slip { 25% { translate: 1px -1px; } 75% { translate: -1px 1px; } } .locked #stage { animation: lock .45s ease-out; } @keyframes lock { 12% { translate: 0 7px; } 30% { translate: 0 -4px; } 55% { translate: 0 2px; } }
 #count { display: flex; gap: calc(var(--u) * .009); padding: calc(var(--u) * .011) calc(var(--u) * .012); }
 #count div { flex: 1; overflow: hidden; border-radius: 6%; position: relative; background: #f4ead2; }
 #count div::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#000d, #0000 34% 66%, #000d), linear-gradient(#0000 49.4%, #0005 49.4% 50.6%, #0000 50.6%); }
 #count ol { list-style: none; margin: 0; padding: 0; height: 100%; will-change: transform; } #count li { height: 100%; display: grid; place-items: center; font: 700 calc(var(--u) * var(--digit)) / 1 "Avenir Next Condensed", "Arial Narrow", Futura, sans-serif; color: #1b1510; }
+#count b { position: absolute; inset: 0; display: grid; place-items: center; background: #f4ead2; font: 700 calc(var(--u) * var(--digit)) / 1 "Avenir Next Condensed", "Arial Narrow", Futura, sans-serif; color: #a51f08; transform: translateY(-101%); transition: transform .18s; } #count div:last-child b { font-size: calc(var(--u) * var(--digit) * .6); } #count.far b { transform: none; }
 #dial { border-radius: 50%; cursor: grab; touch-action: none; } #dial:active { cursor: grabbing; } #dial::before { content: ""; position: absolute; inset: -26%; border-radius: 50%; }
 #dial i { position: absolute; left: 47.2%; top: 5%; width: 5.6%; height: 36%; border-radius: 99px; background: linear-gradient(90deg, #7d1206, #f0401c 60%, #b3230c); box-shadow: 0 0 0 1px #0005, 0 1px 1px #fff9; transform-origin: 50% 125%; }
 #dial:focus-visible, #go:focus-visible, .stop:focus-visible { outline: 3px solid #0a49c9; outline-offset: 3px; border-radius: 12px; } #dial:focus-visible { border-radius: 50%; outline-offset: calc(var(--u) * .03); }
 .stop { translate: -50% -50%; min-height: 44px; padding: 4px 5px; text-align: center; white-space: nowrap; color: #26221e; font-size: calc(var(--u) * var(--small)); line-height: 1.2; text-shadow: 0 1px 0 #fff8; }
 .stop b { display: block; font-size: 1.55em; line-height: 1.05; } .stop.on b { color: #a51f08; }
+.stop.no { padding: 0 10px; min-height: 30px; } .stop.no b { font-size: 1.3em; letter-spacing: .04em; }
 #go { display: grid; place-items: center; text-decoration: none; color: #2c0c00; font-weight: 800; letter-spacing: .03em; font-size: calc(var(--u) * var(--gosize)); text-shadow: 0 1px 0 #ffc39a; border-radius: calc(var(--u) * .03); } #go::before { content: ""; position: absolute; inset: -6% -2%; }
-#go:active { background: #6b200055; }
+#go.unsure { font-size: calc(var(--u) * var(--gosize) * .84); white-space: nowrap; } #go:active, #go.pressed { background: #6b200055; } #go.pressed { background: #6b200070; box-shadow: inset 0 calc(var(--u) * .012) calc(var(--u) * .02) #4a1400cc; padding-top: calc(var(--u) * .008); } body #go.pressed::after { content: none; }
 .travelling #go { opacity: .45; } body:not(.travelling) #go::after { content: ""; position: absolute; inset: 2%; border-radius: inherit; box-shadow: inset 0 0 calc(var(--u) * .03) #ffe0a8; animation: lit 2s ease-in-out infinite; } @keyframes lit { 50% { opacity: 0; } }
 #words { display: flex; flex-direction: column; justify-content: center; text-align: center; color: #1d0e00; font-family: "Times New Roman", Times, serif; text-shadow: 0 1px 0 #f3d48c88; }
 #words blockquote { margin: 0; font-style: italic; font-weight: 700; font-size: calc(var(--u) * var(--quote) * var(--fit, 1)); line-height: 1.24; text-wrap: balance; }
-#stage.tall { --digit: .105; --small: .034; --gosize: .047; --quote: .0495; } #stage.tall #words { padding: 0 5.5%; }
-#stage.wide { --digit: .095; --small: .0195; --gosize: .028; --quote: .038; } #stage.wide #words { padding: 0 3.2%; }
+#stage.tall { --says: .066; --digit: .105; --small: .034; --gosize: .047; --quote: .0495; } #stage.tall #words { padding: 0 5.5%; }
+#stage.wide { --says: .042; --digit: .095; --small: .0195; --gosize: .028; --quote: .038; } #stage.wide #words { padding: 0 3.2%; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
