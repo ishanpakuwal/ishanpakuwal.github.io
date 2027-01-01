@@ -22,6 +22,29 @@ main img {
   font-weight: 600;
 }
 
+/* Link to the Time Machine (timemachine.html), with a small clock on phones */
+.classic-link {
+  white-space: nowrap;
+}
+
+.classic-link svg {
+  vertical-align: -1px;
+}
+
+@media (min-width: 768px) {
+  .classic-link svg {
+    display: none;
+  }
+}
+
+/* The menu column never gets narrower than its longest link */
+@media (min-width: 1200px) {
+  .site-nav {
+    flex-basis: max(8.333333%, 8.4rem);
+    max-width: max(8.333333%, 8.4rem);
+  }
+}
+
 @media (max-width: 767.98px) {
   .site-nav {
     border-bottom: 1px solid #e5e5e5;

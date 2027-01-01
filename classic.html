@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Ishan Pakuwal's website as the files on a 1980s personal computer. Insert the disk to start.">
+    <meta name="author" content="Ishan Pakuwal">
+    <meta name="theme-color" content="#cfc4a6">
+    <link rel="canonical" href="https://ishanpakuwal.com/">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="./favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <title>Classic mode | Ishan Pakuwal</title>
+    <link rel="preload" href="./classic/vt323.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./classic/classic.css">
+</head>
+
+<body data-state="off">
+    <div id="room">
+        <div class="blinds" aria-hidden="true"></div>
+        <div class="desk" aria-hidden="true"></div>
+
+        <div id="machine">
+            <div class="floor" aria-hidden="true"></div>
+            <div class="plinth" aria-hidden="true"></div>
+            <div class="hull rear" aria-hidden="true"><i></i><i></i></div>
+            <div class="hull lip" aria-hidden="true"><i></i><i></i></div>
+            <div class="well">
+                <div id="crt">
+                    <div id="tube">
+                        <div id="desktop" hidden>
+                            <header id="menubar"></header>
+                            <div id="icons"></div>
+                            <div id="windows"></div>
+                            <div id="ghost" hidden></div>
+                        </div>
+                        <pre id="boot" aria-live="polite" hidden></pre>
+                    </div>
+                    <div id="tint" aria-hidden="true"></div>
+                    <div id="glass" aria-hidden="true"></div>
+                </div>
+            </div>
+            <div class="chin">
+                <div class="badge" aria-hidden="true">Ishan Computer</div>
+                <div class="slot" aria-hidden="true"><b></b></div>
+                <button id="power" type="button" aria-label="Shut down"><i></i></button>
+            </div>
+            <div class="vents" aria-hidden="true"></div>
+        </div>
+
+        <div class="front">
+            <div class="keyboard" aria-hidden="true"></div>
+            <button id="disk" type="button" aria-label="Insert the disk and start the computer">
+                <span class="shutter" aria-hidden="true"></span>
+                <span class="label" aria-hidden="true">Ishan's<br>Disk</span>
+            </button>
+        </div>
+        <p class="prompt">Insert the disk to start. <a id="leave" href="./timemachine.html">Time Machine</a></p>
+    </div>
+    <noscript>
+        <p class="nojs">The 1984 computer needs JavaScript. <a href="./index.html">Everything is on the modern site too.</a></p>
+    </noscript>
+    <script src="./classic/classic.js"></script>
+</body>
+
+</html>
